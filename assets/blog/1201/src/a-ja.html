@@ -1,0 +1,151 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🌐 <strong>Fun with Story</strong> · この記事は3言語で提供しています。<br>
+🇰🇷 <a href="https://funwithst.blogspot.com/2026/12/steam-library-game-missing-fix.html" style="color:#1a56db;text-decoration:none;">한국어</a> · 🇺🇸 <a href="https://funwithst.blogspot.com/2026/12/steam-game-disappeared-library-fix.html" style="color:#1a56db;text-decoration:none;">English</a> · 🇯🇵 <strong>日本語</strong> · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">ブログホーム</a></p>
+</div>
+
+<p style="font-size:16px;line-height:1.9;">昨日まで遊べていたゲームが<strong>ライブラリの一覧に出てこない</strong>ことがあります。結論から言うと、このときゲームファイルが削除されているケースは少なく、原因は<strong>①別アカウントでログイン、②ライブラリのフィルタや非表示設定、③外付けドライブの認識失敗・パス変更、④libraryfolders.vdfやappmanifestの破損、⑤Steamファミリー共有の設定変更</strong>の5つにほぼ絞れます。この記事では、<strong>アカウント → フィルタ → ストレージ → ドライブ文字 → ライブラリ再登録 → 既存フォルダへの再インストール</strong>の順に切り分ける6ステップを整理しました。</p>
+
+<figure style="margin:0 0 26px;">
+<img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1201/1201-a-ja.png" alt="Steamのゲームがライブラリから消える原因4つと確認順をまとめたカード" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">一覧から消える原因は、ほとんどがファイルではなくSteamがフォルダを追えなくなった状態です。上から順に確認してください。</figcaption>
+</figure>
+
+<p style="font-size:16px;line-height:1.9;">大切なのは<strong>順番</strong>です。いきなり100GBを再ダウンロードしても、原因がアカウントやフィルタなら時間が消えるだけです。まずエクスプローラーで<code>steamapps\common</code>を開き、ゲームのフォルダが残っているか確認してください。フォルダがあればファイルは無事で、あとはSteamにそのフォルダを認識させるだけです。</p>
+
+<h2>1. まず30秒の確認 — ファイルはほとんど残っています</h2>
+<p>Steamはゲームをライブラリフォルダ内の<code>steamapps\common</code>にゲーム名のフォルダとして置きます。既定のインストール先なら<code>C:\Program Files (x86)\Steam\steamapps\common</code>、別ドライブなら<code>D:\SteamLibrary\steamapps\common</code>のような場所です。エクスプローラーで開いて、ゲームのフォルダがあるか見てください。</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;">
+<thead><tr style="background:#f3f4f6;">
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">見えている症状</th>
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">疑うところ</th>
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">進むステップ</th>
+</tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">フォルダはあるのに一覧に出ない</td><td style="border:1px solid #d1d5db;padding:8px;">アカウント・フィルタ・非表示</td><td style="border:1px solid #d1d5db;padding:8px;">1〜2</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">ドライブ自体が表示されない</td><td style="border:1px solid #d1d5db;padding:8px;">ドライブ認識・ドライブ文字</td><td style="border:1px solid #d1d5db;padding:8px;">3〜4</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">インストール済みの数が減った</td><td style="border:1px solid #d1d5db;padding:8px;">libraryfolders.vdf・appmanifest</td><td style="border:1px solid #d1d5db;padding:8px;">5</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">インストールすると0%から始まる</td><td style="border:1px solid #d1d5db;padding:8px;">ファイルはあるが一覧が切れている</td><td style="border:1px solid #d1d5db;padding:8px;">6</td></tr>
+</tbody></table>
+
+<h2>2. ゲームが消える原因5つ</h2>
+<h3>① 別のSteamアカウントでログインしている</h3>
+<p>いちばん多い原因です。Steamのライブラリは<strong>アカウントに紐づく</strong>ため、以前のアカウントや家族のアカウントでログインしていると、そのアカウントが持っているゲームしか表示されません。右上のアカウント名を確認し、違えばログインし直します。ゲームは残っているので買い直す必要はありません。</p>
+<h3>② ライブラリのフィルタと非表示設定</h3>
+<p>左パネルのフィルタが<strong>「インストール済み」や「お気に入り」</strong>になっていると、インストールを認識できていないゲームはごっそり消えて見えます。また右クリックで<strong>「このゲームをライブラリで非表示にする」</strong>を選んだ場合は、消えるのが正常な動作です。検索欄にゲーム名を入れて出てくるかどうかで、この2つをまとめて切り分けられます。</p>
+<h3>③ 外付けドライブの認識失敗・パスの変更</h3>
+<p>外付けSSDや増設ドライブにゲームを置いていると、<strong>Steamの起動時にドライブがまだ認識されておらず</strong>一覧から外れることがあります。USBの接触、USBの省電力設定、ドライブ文字の変更が代表例です。D:がE:に変わると、Steamは以前のパスを探して失敗し、一覧から外します。</p>
+<h3>④ libraryfolders.vdf・appmanifestの破損</h3>
+<p>Steamはどのフォルダに何が入っているかを<code>Steam\config\libraryfolders.vdf</code>と<code>steamapps\appmanifest_番号.acf</code>に記録しています。強制終了、ドライブの取り外し、バックアップからの復元でこのファイルが壊れると、ゲームフォルダが無事でもインストール一覧から消えます。</p>
+<h3>⑤ Steamファミリー共有の変更</h3>
+<p>ファミリー共有で借りていたゲームなら、提供側が設定を変えたりグループを抜けたりすると一覧から外れます。自分のアカウントで購入していない場合はこれが該当します。</p>
+
+<h2>3. 復旧6ステップ — 上から順に</h2>
+<h3>ステップ1. アカウントとオフラインモードを確認</h3>
+<p>右上のアカウント名から<strong>アカウントの切り替え</strong>ができるか確認し、ゲームを持っているアカウントでログインし直します。<strong>オフラインモード</strong>になっていればオンラインに戻します。多くの場合はここで解決します。</p>
+<h3>ステップ2. フィルタ解除と非表示ゲームの表示</h3>
+<p>ライブラリ左上の検索欄の横にある<strong>フィルタ</strong>で「インストール済み」「お気に入り」のチェックを外します。非表示にしたゲームは、左パネルの<strong>「非表示のゲーム」</strong>（クライアントのバージョンによっては表示メニュー）から開き、右クリックで非表示を解除します。</p>
+<h3>ステップ3. 設定 → ストレージでドライブを確認</h3>
+<p>Steamの設定にある<strong>ストレージ</strong>タブを開くと、ライブラリフォルダの一覧と各ドライブの空き容量が出ます。ゲームがあったドライブがここに無ければ、そのドライブが認識されていません。<strong>+</strong>ボタンでパス（例：<code>D:\SteamLibrary</code>）を追加し直し、一覧に戻るか確認します。</p>
+<h3>ステップ4. ドライブ文字と接続を確認</h3>
+<p>Windowsの<strong>ディスクの管理</strong>でドライブが認識されているか、文字が以前と同じかを見ます。文字が変わっていたら「ドライブ文字とパスの変更」で元に戻すのが安全です。外付けの場合は別のUSBポートに挿し、デバイスマネージャーでUSBの省電力設定を切っておくと再発を防げます。</p>
+<h3>ステップ5. Steamを完全終了してライブラリを再登録</h3>
+<p>タスクトレイのSteamアイコンを右クリックして<strong>終了</strong>し、タスクマネージャーに<code>steam.exe</code>が残っていないか確認します。再起動してストレージの一覧を見直します。それでも直らない場合は、<code>Steam\config\libraryfolders.vdf</code>をバックアップしてから、Steamを終了した状態でパスの記述を確認します。削除より、複製してから直すほうが安全です。</p>
+<h3>ステップ6. 既存フォルダを指定して再インストール</h3>
+<p>ストアページでインストールを押し、<strong>保存先に既存のライブラリフォルダを指定</strong>すると、Steamが既にあるファイルを検査して足りない分だけをダウンロードします。最初から全部落とすより速く、セーブデータもそのままです。このときダウンロードが0%で止まる、ディスク書き込みエラーが出る場合は、先に<a href="https://funwithst.blogspot.com/2026/11/steam-disk-write-error-kaishou.html" style="color:#1a56db;">Steamのディスク書き込みエラー7手順</a>を確認してください。</p>
+
+<h2>4. 再発を防ぐ設定チェックリスト</h2>
+<ul>
+<li><strong>ドライブ文字を固定する</strong> — 外付けドライブは挿すたびに文字が変わる場合があります。ディスクの管理で固定します。</li>
+<li><strong>USBの省電力を解除</strong> — デバイスマネージャーでUSBハブの「電力節約のためにコンピューターがこのデバイスをオフにできるようにする」を外します。</li>
+<li><strong>ゲームフォルダの名前を変えない</strong> — <code>steamapps\common</code>内のフォルダ名を変えるとSteamが見つけられません。</li>
+<li><strong>強制終了を減らす</strong> — Steamの起動中に電源を切るとappmanifestが壊れやすくなります。</li>
+<li><strong>移動はフォルダごと</strong> — ライブラリを移すときは<code>steamapps</code>フォルダ全体をコピーすると一覧が維持されます。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<h3>ゲームファイルはもう削除されていますか？</h3>
+<p>いいえ。一覧から消えることとファイルが消えることは別です。エクスプローラーでsteamapps\commonにゲームのフォルダが見えれば、ファイルは残っていて一覧だけが切れています。</p>
+<h3>再インストールするとセーブは消えますか？</h3>
+<p>Steamクラウド対応のゲームはほとんど戻ります。非対応のゲームは、ドキュメントフォルダやインストール先のセーブファイルを先にコピーしておくと安全です。</p>
+<h3>非表示にしたゲームはどう戻しますか？</h3>
+<p>ライブラリの「非表示のゲーム」から対象を右クリックし、非表示を解除すると元の一覧に戻ります。</p>
+<h3>アカウントは合っているのに1本だけ出ません。</h3>
+<p>そのゲームだけが入っているドライブが認識されていないか、体験版・フリーウィークエンド版が終了したケースです。ストレージを確認し、それでも出ない場合は既存フォルダを指定してインストールしてみてください。</p>
+
+<h2 style="font-size:20px;">あわせて読みたい</h2>
+<ul style="line-height:1.9;">
+<li><a href="https://funwithst.blogspot.com/2026/11/steam-disk-write-error-kaishou.html" style="color:#1a56db;">「Steamのディスク書き込みエラー」インストール・更新が止まる時の7手順</a></li>
+<li><a href="https://funwithst.blogspot.com/2026/11/steam-download-0-kaiho.html" style="color:#1a56db;">Steamのダウンロードが0バイトで止まる時の解決法｜7つの対処手順</a></li>
+</ul>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Steam ライブラリからゲームが消えた｜原因5つと復旧6ステップ",
+ "description": "Steamのライブラリからゲームが消えたとき、ファイルが削除されていることはまれです。別アカウント、フィルタ・非表示、ドライブ認識、libraryfolders.vdfの破損を順に確認する6ステップと、再発を防ぐ設定チェックリストをまとめました。復旧ステップは上から順に試せます。",
+ "image": [
+  "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1201/1201-a-ja.png"
+ ],
+ "datePublished": "2026-12-01T08:15:00+09:00",
+ "dateModified": "2026-12-01T08:15:00+09:00",
+ "inLanguage": "ja-JP",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1201/1201-a-ja.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/12/steam-library-game-kieta.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "ゲームファイルはもう削除されていますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。一覧から消えることとファイルが消えることは別です。エクスプローラーでsteamapps\\commonにゲームのフォルダが見えれば、ファイルは残っていて一覧だけが切れています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "再インストールするとセーブは消えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Steamクラウド対応のゲームはほとんど戻ります。非対応のゲームは、ドキュメントフォルダやインストール先のセーブファイルを先にコピーしておくと安全です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "非表示にしたゲームはどう戻しますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ライブラリの「非表示のゲーム」から対象を右クリックし、非表示を解除すると元の一覧に戻ります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "アカウントは合っているのに1本だけ出ません。",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "そのゲームだけが入っているドライブが認識されていないか、体験版・フリーウィークエンド版が終了したケースです。ストレージを確認し、それでも出ない場合は既存フォルダを指定してインストールしてみてください。"
+   }
+  }
+ ]
+}
+</script>
