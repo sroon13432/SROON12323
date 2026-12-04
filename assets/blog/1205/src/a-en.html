@@ -1,0 +1,155 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🌐 <strong>Fun with Story</strong> · This post is available in 3 languages.<br>
+🇰🇷 <a href="https://funwithst.blogspot.com/2026/12/steam-download-slow-fix.html" style="color:#1a56db;text-decoration:none;">한국어</a> · 🇺🇸 <strong>English</strong> · 🇯🇵 <a href="https://funwithst.blogspot.com/2026/12/steam-download-osoi-kaishou.html" style="color:#1a56db;text-decoration:none;">日本語</a> · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">Blog home</a></p>
+</div>
+
+<p style="font-size:16px;line-height:1.9;"><strong>When Steam downloads crawl, the bottleneck is almost always one of three things:</strong> a bandwidth cap inside Steam, the download region (CDN) it picked, or the disk that decompresses what arrives. Checking those three first finds the cause in about five minutes, before you blame your line.</p>
+
+<figure style="margin:0 0 26px;">
+<img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-en.png" alt="Diagram of three Steam download bottlenecks — client bandwidth cap, CDN region, and disk decompression — with a per-minute check" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">Steam is usually limited by a setting, a CDN node, or a disk, not by the line itself.</figcaption>
+</figure>
+
+<p style="font-size:16px;line-height:1.9;">The download screen shows speed and disk usage side by side. Reading both tells you whether the network, the disk, or a Steam setting is the limit. Work through the seven steps below in order.</p>
+
+<h2>1. Start with units — Mbps is not MB/s</h2>
+
+<p style="font-size:16px;line-height:1.9;">A tiny number such as 0 Mbps or 1 Mbps is usually a unit problem, not a fault. Steam has an option to <strong>display download rates in bits per second</strong>; with it on, every figure looks eight times smaller than the MB/s most people expect.</p>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Line speed</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Theoretical maximum</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Shown in bits</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Feel</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">100 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">12.5 MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">about 100 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10 GB in ~13 min</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">500 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">62.5 MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">about 500 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10 GB in ~3 min</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">1 Gbps</td><td style="border:1px solid #d1d5db;padding:8px;">125 MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">about 1,000 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10 GB in 1–2 min</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Stuck at 10 MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">10 MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">about 80 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">usually a cap</td></tr></tbody></table>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>Check:</strong> turn that option off so Steam reports MB/s, then run a speed test once and put the two numbers side by side. If your line measures 12 MB/s and Steam shows 12 MB/s, nothing is wrong.</div>
+
+<h2>2. Identify the bottleneck in three minutes</h2>
+
+<p style="font-size:16px;line-height:1.9;">Open Task Manager (Ctrl+Shift+Esc) → Performance and watch it beside the Steam download.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>Low network, disk at 100%</strong> — the drive is the limit, not the line. Go to step 5.</li><li><strong>Both low</strong> — Steam has paused itself or is capped. Go to steps 3 and 4.</li><li><strong>Network at the line limit</strong> — Steam is fine and the line is saturated. Go to steps 6 and 7.</li></ul>
+
+<p style="font-size:16px;line-height:1.9;">Steam's own disk usage bar tells the same story. If progress moves by even one percent a minute, do not clear the cache or reinstall — it is working.</p>
+
+<h2>3. Settings inside Steam that cap you</h2>
+
+<p style="font-size:16px;line-height:1.9;">These get switched on by updates or by signing in on another PC, even if you never touched them. Open Settings → Downloads and check four things.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>Limit bandwidth</strong> — if ticked, the limit is your ceiling. Untick it or raise it to match the line.</li><li><strong>Allow downloads during gameplay</strong> — when off, the download effectively stops while a game runs.</li><li><strong>Schedule downloads</strong> — if a window is set, nothing downloads outside it.</li><li><strong>Simultaneous downloads</strong> — several at once split the total, making each look slow. Set it to one.</li></ul>
+
+<p style="font-size:16px;line-height:1.9;">Also leave the <strong>client beta</strong> if you are on it: beta builds swap the download module and have had slowdown reports. And check no other PC on the same account is updating — Steam will pause one of them.</p>
+
+<h2>4. Download region and cache</h2>
+
+<p style="font-size:16px;line-height:1.9;">Steam runs many CDN nodes per region and a single node can go bad while the rest are fine. In Settings → Downloads → Download Region, switch one or two entries away from your current pick and compare for a minute each. Nearby is not always faster, so test two or three.</p>
+
+<p style="font-size:16px;line-height:1.9;">If regions change nothing, clear the download cache. Half-finished chunks and stale server data can make Steam re-request the same file. The catch is that a partially downloaded game restarts from zero, so keep this for a download that is <strong>fully stuck at 0B/s</strong>. The full procedure for that symptom is in the linked guide below.</p>
+
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:28px 0;font-size:15px;line-height:1.9;"><p style="margin:0 0 8px;"><strong>Related guides</strong></p><ul style="margin:0;padding-left:20px;"><li><a href="https://funwithst.blogspot.com/2026/11/steam-download-stuck-0.html" style="color:#1a56db;">Steam download stuck at 0B/s — a 7-step fix in five minutes</a></li><li><a href="https://funwithst.blogspot.com/2026/12/steam-content-server-unreachable-error.html" style="color:#1a56db;">Steam content servers unreachable — 6 causes and 7 recovery steps</a></li></ul></div>
+
+<h2>5. When the disk is the bottleneck</h2>
+
+<p style="font-size:16px;line-height:1.9;">Steam decompresses while it downloads, so the network can idle while the speed stays low. The limit is then the install drive, not the line.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>Hard drives, especially SMR or 5,400 rpm</strong> — sustained writes fall to tens of MB/s under game installs.</li><li><strong>USB external drives</strong> — even USB 3.0 has weak random write performance for installs.</li><li><strong>Low free space</strong> — keep at least 1.5 times the game size free; patches can keep a copy beside the original.</li><li><strong>Antivirus real-time scanning</strong> — scanning every incoming file cuts throughput; exclude the Steam library folder.</li></ul>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>Tip:</strong> a dedicated download drive removes both stalls and slowdowns. If you already run a SATA SSD, the gain shows up in install time rather than download speed, so moving only your most-downloaded games to NVMe is enough to feel it.</div>
+
+<h2>6. Wi-Fi, router, and VPN</h2>
+
+<p style="font-size:16px;line-height:1.9;">If wired is fast and wireless is not, the problem is in the network path.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>2.4 GHz band</strong> — lower ceiling and crowded. Move to 5 GHz or a cable.</li><li><strong>QoS, parental controls, per-device limits</strong> — check nothing throttles this device.</li><li><strong>VPN or proxy</strong> — Steam may attach to a far-away region. Turn it off for the download and compare.</li><li><strong>Other devices on the line</strong> — streaming, cloud backup, and other updates share the bandwidth.</li><li><strong>DNS</strong> — affects connection stability more than speed; try a public resolver if your ISP's is flaky.</li></ul>
+
+<h2>7. The line and the hour</h2>
+
+<p style="font-size:16px;line-height:1.9;">If everything above checks out, the remaining variables are your line and the time of day. On weekday evenings, home lines and CDN nodes are congested together and the same settings can deliver half the speed.</p>
+
+<p style="font-size:16px;line-height:1.9;">The test is simple: tether the PC to a phone hotspot and download the same game for a minute or two. Fast on the hotspot means your router or ISP; slow on both means the PC's adapter or firewall. Turn the hotspot off right after. Steam's logs → content_log.txt also records which server it reached, which shows whether one server alone is slow.</p>
+
+<h2>Quick diagnosis table</h2>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Symptom</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Most likely cause</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Do this first</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">Shows 0–1 Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">Bit display, rounding</td><td style="border:1px solid #d1d5db;padding:8px;">Switch unit to MB/s</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Pinned near 10 MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">Bandwidth limit</td><td style="border:1px solid #d1d5db;padding:8px;">Remove cap, check schedule</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Low network, disk 100%</td><td style="border:1px solid #d1d5db;padding:8px;">Decompress/install</td><td style="border:1px solid #d1d5db;padding:8px;">NVMe, free space, AV exclusion</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Only one game is slow</td><td style="border:1px solid #d1d5db;padding:8px;">That file's CDN node</td><td style="border:1px solid #d1d5db;padding:8px;">Change download region</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Slow only on Wi-Fi</td><td style="border:1px solid #d1d5db;padding:8px;">2.4 GHz, distance</td><td style="border:1px solid #d1d5db;padding:8px;">5 GHz or Ethernet</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Slow only at night</td><td style="border:1px solid #d1d5db;padding:8px;">Line and CDN peak</td><td style="border:1px solid #d1d5db;padding:8px;">Hotspot test, change hour</td></tr></tbody></table>
+
+<h2>Wrap-up — three checks for today</h2>
+
+<ul style="font-size:15px;line-height:1.9;"><li>Confirm <strong>bandwidth limit, schedule, and simultaneous downloads</strong> in Steam settings.</li><li>Use Task Manager to see whether <strong>network or disk</strong> is pinned.</li><li>Try two <strong>download regions</strong>, then a hotspot test to separate the line from the PC.</li></ul>
+
+<h2>FAQ</h2>
+<h3>Steam shows 0 Mbps or 1 Mbps — is something broken?</h3>
+<p>Usually not. Steam can display download rates in bits per second, so a 100 Mbps line tops out near 12.5 MB/s and the number looks tiny. Momentary drops to zero are also normal during verification. If progress moves at all within a minute, the download is alive.</p>
+<h3>I removed the bandwidth limit and it is still slow. What next?</h3>
+<p>Check the CDN region and the disk. If Task Manager shows disk usage pinned at 100% while the network sits low, Steam is decompressing, not downloading, and the install drive is the limit. If the disk is idle, try two or three download regions.</p>
+<h3>Does changing the download region actually help?</h3>
+<p>It helps when one CDN node is congested or unhealthy, which is common. It changes nothing when your own line is saturated. Give a new region about a minute before judging, since the first seconds fluctuate while the connection renegotiates.</p>
+<h3>Why is it only slow at night?</h3>
+<p>Home lines and CDN nodes are both busiest in the evening. Testing for a minute on a phone hotspot separates the two: fast on the hotspot points to your router or ISP, slow on both points to the PC.</p>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Steam Download Slow? Why Only Steam Crawls and 7 Fixes",
+ "description": "Steam downloads crawl while your line is fine? The usual causes are a bandwidth cap, a bad CDN region or disk decompression. Seven steps in 5 minutes.",
+ "image": [
+  "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-en.png"
+ ],
+ "datePublished": "2026-12-05T08:10:00+09:00",
+ "dateModified": "2026-12-05T08:10:00+09:00",
+ "inLanguage": "en-US",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-en.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/12/steam-download-slow-speed-fix.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Steam shows 0 Mbps or 1 Mbps — is something broken?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not. Steam can display download rates in bits per second, so a 100 Mbps line tops out near 12.5 MB/s and the number looks tiny. Momentary drops to zero are also normal during verification. If progress moves at all within a minute, the download is alive."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I removed the bandwidth limit and it is still slow. What next?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Check the CDN region and the disk. If Task Manager shows disk usage pinned at 100% while the network sits low, Steam is decompressing, not downloading, and the install drive is the limit. If the disk is idle, try two or three download regions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does changing the download region actually help?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It helps when one CDN node is congested or unhealthy, which is common. It changes nothing when your own line is saturated. Give a new region about a minute before judging, since the first seconds fluctuate while the connection renegotiates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is it only slow at night?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Home lines and CDN nodes are both busiest in the evening. Testing for a minute on a phone hotspot separates the two: fast on the hotspot points to your router or ISP, slow on both points to the PC."
+   }
+  }
+ ]
+}
+</script>

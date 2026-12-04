@@ -1,0 +1,163 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🌐 <strong>Fun with Story</strong> · 이 글은 3개 언어로 제공됩니다.<br>
+🇰🇷 <strong>한국어</strong> · 🇺🇸 <a href="https://funwithst.blogspot.com/2026/12/steam-download-slow-speed-fix.html" style="color:#1a56db;text-decoration:none;">English</a> · 🇯🇵 <a href="https://funwithst.blogspot.com/2026/12/steam-download-osoi-kaishou.html" style="color:#1a56db;text-decoration:none;">日本語</a> · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">블로그 홈</a></p>
+</div>
+
+<p style="font-size:16px;line-height:1.9;"><strong>스팀 다운로드가 느릴 때 실제 병목은 대개 세 곳입니다.</strong> ① 스팀 설정의 대역폭 제한, ② 다운로드 지역(CDN) 선택, ③ 받은 파일을 푸는 디스크 속도. 회선을 의심하기 전에 이 셋부터 확인하면 5분 안에 원인이 좁혀집니다.</p>
+
+<figure style="margin:0 0 26px;">
+<img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-kr.png" alt="스팀 다운로드 속도가 느릴 때 확인할 설정·CDN·디스크 세 가지 병목과 분당 판별 기준을 정리한 안내 카드" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">스팀이 느린 이유는 대개 회선이 아니라 설정, CDN, 디스크 셋 중 하나입니다. 숫자를 읽는 법부터 시작합니다.</figcaption>
+</figure>
+
+<p style="font-size:16px;line-height:1.9;">스팀 다운로드 화면에는 속도와 함께 디스크 사용량이 표시됩니다. 이 두 숫자를 같이 보면 지금 회선이 느린지, 디스크가 느린지, 아니면 스팀이 일부러 속도를 제한하고 있는지가 거의 바로 갈립니다. 아래는 위에서부터 차례로 따라 하면 되는 7단계입니다.</p>
+
+<h2>1. 먼저 단위부터 — Mbps와 MB/s는 8배 차이</h2>
+
+<p style="font-size:16px;line-height:1.9;">스팀이 0Mbps나 1Mbps처럼 작은 숫자를 보여 줄 때 가장 흔한 원인은 고장이 아니라 <strong>단위</strong>입니다. 스팀 설정 → 다운로드에는 다운로드 속도를 <strong>초당 비트(Mbps)</strong>로 표시하는 옵션이 있고, 이걸 켜면 화면 숫자가 8분의 1로 줄어 보입니다.</p>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">회선 광고 속도</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">이론상 최대 다운로드</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">스팀에서 보이는 값(비트 표시)</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">체감</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">100Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">12.5MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">약 100Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10GB 게임에 13분</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">500Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">62.5MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">약 500Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10GB 게임에 3분</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">1Gbps</td><td style="border:1px solid #d1d5db;padding:8px;">125MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">약 1,000Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10GB 게임에 1~2분</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">10MB/s 고정</td><td style="border:1px solid #d1d5db;padding:8px;">10MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">약 80Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">대개 대역폭 제한</td></tr></tbody></table>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>확인법:</strong> 스팀 설정 → 다운로드에서 <strong>‘다운로드 속도를 초당 비트로 표시’</strong>를 꺼 두면 MB/s 기준으로 보여 읽기 쉽습니다. 회선 속도는 속도 측정 사이트로 한 번 재 두고, 스팀 숫자와 나란히 놓고 보세요. 회선이 12MB/s인데 스팀도 12MB/s라면 그건 정상입니다.</div>
+
+<h2>2. 3분 안에 병목 구분하기</h2>
+
+<p style="font-size:16px;line-height:1.9;">작업 관리자(Ctrl+Shift+Esc) → 성능 탭을 열고 스팀 다운로드를 함께 보면 원인이 세 갈래로 갈립니다.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>네트워크 낮음 + 디스크 100%</strong> — 받는 속도가 아니라 <strong>푸는 속도</strong>가 한계입니다. 5단계로 갑니다.</li><li><strong>네트워크도 디스크도 낮음</strong> — 스팀이 스스로 멈춰 있는 상태입니다. 3~4단계(설정·CDN)를 보세요.</li><li><strong>네트워크가 회선 한계까지 참</strong> — 스팀은 정상이고 회선이 한계입니다. 6~7단계(네트워크·시간대)로 갑니다.</li></ul>
+
+<p style="font-size:16px;line-height:1.9;">스팀 다운로드 화면의 <strong>디스크 사용량</strong> 막대도 같은 정보를 보여 줍니다. 진행률이 1분에 1%라도 오르면 다운로드는 살아 있는 것이니, 급하게 캐시를 지우거나 재설치하지 마세요.</p>
+
+<h2>3. 스팀 설정에서 막고 있는 것들</h2>
+
+<p style="font-size:16px;line-height:1.9;">설정을 건드린 기억이 없어도, 업데이트나 다른 PC에서의 로그인 때문에 아래 항목이 켜져 있는 경우가 많습니다. 스팀 설정 → 다운로드에서 네 가지를 확인하세요.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>대역폭 제한</strong> — 체크되어 있으면 제한값이 곧 최대 속도가 됩니다. 해제하거나 회선에 맞게 올립니다.</li><li><strong>게임 플레이 중 다운로드 허용</strong> — 꺼 두면 게임을 켠 동안 다운로드가 사실상 멈춥니다.</li><li><strong>예약 다운로드 시간</strong> — 특정 시간대에만 받도록 되어 있으면 그 외 시간에는 진행되지 않습니다.</li><li><strong>동시 다운로드 수</strong> — 여러 개를 동시에 받으면 총 속도가 쪼개져 각각 느려 보입니다. 1개로 줄이면 한 파일은 빨라집니다.</li></ul>
+
+<p style="font-size:16px;line-height:1.9;">여기에 더해 <strong>클라이언트 베타 참가</strong>가 켜져 있으면 다운로드 모듈 자체가 바뀐 빌드에서 속도 저하가 보고되곤 합니다. 설정 → 인터페이스에서 베타를 해제하고 정식 빌드로 돌아가 비교해 보세요. 같은 계정으로 로그인한 다른 PC나 노트북이 업데이트를 받고 있으면 한쪽은 자동으로 멈추므로, 가족용 PC가 켜져 있는지도 확인해야 합니다.</p>
+
+<h2>4. 다운로드 지역(CDN)과 캐시</h2>
+
+<p style="font-size:16px;line-height:1.9;">스팀은 지역별로 여러 CDN 서버를 두고, 접속이 몰리면 특정 서버만 느려집니다. 설정 → 다운로드 → 다운로드 지역에서 지금 선택된 지역의 한두 단계 옆 지역으로 바꿔 보세요. 국내에서 일본·대만·홍콩을 번갈아 시험하는 방식이 흔합니다. 물리적으로 가까운 지역이 항상 빠른 것은 아니므로 두세 곳을 비교하는 편이 확실합니다.</p>
+
+<p style="font-size:16px;line-height:1.9;">지역을 바꿔도 그대로라면 캐시를 지웁니다. 받다 만 조각 파일과 서버 접속 정보가 어긋나면 같은 파일을 계속 요청하면서 속도가 떨어집니다. 다만 캐시를 지우면 받던 게임은 처음부터 다시 받게 되니, <strong>완전히 0으로 멈춘 상태</strong>에서만 쓰는 것이 좋습니다. 0B/s에서 완전히 멈추는 증상과 그 절차는 아래 연결한 글에 단계별로 정리해 두었습니다.</p>
+
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:28px 0;font-size:15px;line-height:1.9;"><p style="margin:0 0 8px;"><strong>같이 보면 좋은 글</strong></p><ul style="margin:0;padding-left:20px;"><li><a href="https://funwithst.blogspot.com/2026/11/steam-download-0-fix.html" style="color:#1a56db;">스팀 다운로드 속도 0B/s로 멈췄을 때 해결법 — 5분 안에 뚫는 7단계</a></li><li><a href="https://funwithst.blogspot.com/2026/12/steam-content-servers-unreachable-fix.html" style="color:#1a56db;">스팀 콘텐츠 서버에 연결할 수 없음 해결 — 원인 6가지와 복구 7단계</a></li></ul></div>
+
+<h2>5. 디스크가 병목일 때 — 압축 해제 단계</h2>
+
+<p style="font-size:16px;line-height:1.9;">스팀은 파일을 받으면서 동시에 압축을 풉니다. 그래서 네트워크가 놀고 있는데 속도가 안 오르는 경우가 흔합니다. 이때 병목은 회선이 아니라 설치 드라이브입니다.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>HDD(특히 SMR 방식·5,400rpm)</strong> — 대용량 쓰기에서 수십 MB/s로 떨어집니다. 같은 회선에서도 NVMe와 체감 차이가 큽니다.</li><li><strong>USB 외장 드라이브</strong> — USB 3.0이라도 랜덤 쓰기가 약해 설치 단계에서 병목이 됩니다.</li><li><strong>여유 공간 부족</strong> — 게임 용량의 1.5배 이상을 권장합니다. 패치는 원본과 사본을 함께 두는 경우가 있습니다.</li><li><strong>백신 실시간 검사</strong> — 받는 파일을 매번 검사하면 속도가 크게 깎입니다. 스팀 라이브러리 폴더를 예외로 두면 개선됩니다.</li></ul>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>팁:</strong> 다운로드 전용 드라이브를 따로 두면 정체와 속도 저하가 함께 줄어듭니다. 이미 SATA SSD를 쓰고 있다면 다운로드 속도보다 설치 속도에서 차이가 나므로, 자주 받는 게임만 NVMe로 옮기는 것으로도 체감이 달라집니다.</div>
+
+<h2>6. Wi-Fi·공유기·VPN</h2>
+
+<p style="font-size:16px;line-height:1.9;">유선에서 빠르고 무선에서만 느리다면 원인은 거의 네트워크 구간입니다.</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>2.4GHz 대역</strong> — 최대 속도가 낮고 주변이 혼잡합니다. 5GHz로 바꾸거나 케이블로 연결하세요.</li><li><strong>공유기 QoS·자녀 보호·트래픽 제한</strong> — 특정 기기 속도를 제한하는 설정이 켜져 있지 않은지 확인합니다.</li><li><strong>VPN·프록시</strong> — 켜져 있으면 스팀이 엉뚱한 국가 서버에 붙습니다. 다운로드하는 동안만 꺼서 비교해 보세요.</li><li><strong>같은 회선의 다른 기기</strong> — 스트리밍, 클라우드 백업, 다른 PC의 업데이트가 대역폭을 나눠 씁니다.</li><li><strong>DNS</strong> — 속도보다 접속 안정성에 영향을 줍니다. 통신사 DNS가 불안하면 공용 DNS로 바꿔 비교해 보세요.</li></ul>
+
+<h2>7. 회선과 시간대 — 마지막 확인</h2>
+
+<p style="font-size:16px;line-height:1.9;">위 단계를 모두 지나도 느리다면 남은 변수는 회선과 시간대입니다. 평일 밤 9~11시에는 가정용 회선과 CDN이 함께 혼잡해 같은 설정으로도 속도가 절반 가까이 떨어질 수 있습니다.</p>
+
+<p style="font-size:16px;line-height:1.9;">판별은 간단합니다. 휴대폰 핫스팟에 PC를 연결해 같은 게임을 1~2분 받아 보세요. 핫스팟에서는 속도가 나오면 공유기나 통신사 구간 문제이고, 핫스팟에서도 느리면 PC의 네트워크 어댑터나 방화벽 문제입니다. 핫스팟은 데이터를 많이 쓰니 확인 후 바로 끄세요. 스팀 설치 폴더의 logs → content_log.txt에는 어느 서버에 접속했는지 남아 있어, 같은 서버만 느린지 판단하는 데 도움이 됩니다.</p>
+
+<h2>증상별 빠른 진단표</h2>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">증상</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">가장 흔한 원인</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">먼저 할 일</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">0~1Mbps로 표시</td><td style="border:1px solid #d1d5db;padding:8px;">비트 단위 표시·반올림</td><td style="border:1px solid #d1d5db;padding:8px;">단위 옵션 끄고 MB/s로 확인</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">10MB/s 근처에서 고정</td><td style="border:1px solid #d1d5db;padding:8px;">대역폭 제한</td><td style="border:1px solid #d1d5db;padding:8px;">제한 해제, 예약 시간 확인</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">네트워크 낮고 디스크 100%</td><td style="border:1px solid #d1d5db;padding:8px;">압축 해제·설치 병목</td><td style="border:1px solid #d1d5db;padding:8px;">NVMe·여유 공간·백신 예외</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">특정 게임만 느림</td><td style="border:1px solid #d1d5db;padding:8px;">해당 파일의 CDN 문제</td><td style="border:1px solid #d1d5db;padding:8px;">다운로드 지역 변경</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">무선에서만 느림</td><td style="border:1px solid #d1d5db;padding:8px;">2.4GHz·거리·혼잡</td><td style="border:1px solid #d1d5db;padding:8px;">5GHz 또는 유선</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">밤에만 느림</td><td style="border:1px solid #d1d5db;padding:8px;">회선·CDN 피크 혼잡</td><td style="border:1px solid #d1d5db;padding:8px;">핫스팟 비교, 시간대 이동</td></tr></tbody></table>
+
+<h2>정리 — 오늘 확인할 세 가지</h2>
+
+<ul style="font-size:15px;line-height:1.9;"><li>스팀 설정에서 <strong>대역폭 제한·예약 시간·동시 다운로드</strong>를 확인합니다.</li><li>작업 관리자로 <strong>네트워크와 디스크</strong> 중 어느 쪽이 꽉 찼는지 봅니다.</li><li>그래도 느리면 <strong>다운로드 지역</strong>을 두 곳 바꿔 보고, 마지막에 핫스팟으로 회선을 구분합니다.</li></ul>
+
+<h2>자주 묻는 질문</h2>
+<h3>스팀에 0Mbps나 1Mbps로 표시되는데 고장인가요?</h3>
+<p>대개 고장이 아니라 단위와 반올림 때문입니다. 스팀 설정에서 다운로드 속도를 초당 비트로 표시하면 100Mbps 회선도 실제로는 12.5MB/s가 최대라 숫자가 작아 보이고, 순간적으로 0으로 떨어졌다 올라오기도 합니다. 진행률이 1분에 1%라도 오르면 정상 동작으로 보면 됩니다.</p>
+<h3>대역폭 제한을 풀었는데도 여전히 느립니다</h3>
+<p>그다음 병목은 다운로드 지역(CDN)과 디스크입니다. 작업 관리자 성능 탭에서 디스크 사용량이 100%에 붙어 있으면 받는 속도가 아니라 푸는 속도가 한계이므로, 설치 드라이브를 NVMe로 옮기거나 여유 공간을 확보해야 합니다. 디스크가 조용하다면 지역을 두세 곳 바꿔 비교하세요.</p>
+<h3>다운로드 지역을 바꾸면 실제로 빨라지나요?</h3>
+<p>특정 CDN 서버에 접속이 몰리거나 그 서버만 느릴 때는 효과가 큽니다. 반대로 회선 자체가 포화 상태면 지역을 바꿔도 달라지지 않습니다. 변경 후 10~20초는 속도가 들쭉날쭉하니 1분 정도 지켜본 뒤 판단하세요.</p>
+<h3>밤에만 유난히 느린 이유가 있나요?</h3>
+<p>가정용 회선과 CDN 모두 피크 시간대에 혼잡해집니다. 같은 시간에 휴대폰 핫스팟으로 1~2분 받아 보면 회선 문제인지 PC·공유기 문제인지 구분됩니다. 핫스팟에서도 느리면 PC 쪽, 핫스팟에서는 빠르면 공유기나 통신사 구간입니다.</p>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:32px 0;background:#fafafa;">
+<p style="font-size:19px;font-weight:700;margin:0 0 8px;">🔥 다운로드만 기다리다 지쳤다면</p>
+<p style="font-size:16px;margin:0 0 10px;"><strong>NVMe SSD 1TB (PCIe 4.0) 추천 상품</strong></p>
+<p style="margin:0 0 16px;color:#0b7a0b;font-weight:700;">🚀 로켓배송 무료도착</p>
+<p style="margin:0 0 16px;"><a href="https://link.coupang.com/a/iA1tThaJEG" rel="nofollow sponsored noopener" style="display:inline-block;padding:15px 24px;background:linear-gradient(#ff5252,#d00000);color:#ffffff;font-size:16px;font-weight:700;border-radius:10px;text-decoration:none;box-shadow:0 4px 0 #9e0000;" target="_blank">쿠팡 최저가 및 후기 보러가기 👉</a></p>
+<p style="font-size:12px;color:#555555;margin:0;line-height:1.6;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "스팀 다운로드 속도 느림 해결 — 회선은 멀쩡한데 스팀만 느릴 때 7단계",
+ "description": "스팀 다운로드가 느릴 때 병목을 5분 안에 찾는 순서를 정리했습니다. Mbps와 MB/s의 8배 차이, 대역폭 제한과 다운로드 지역(CDN), 디스크 압축 해제 병목, Wi-Fi와 ISP 구간까지 증상별 진단표로 확인하세요. 회선 문제인지 PC 문제인지 가르는 기준.",
+ "image": [
+  "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-kr.png"
+ ],
+ "datePublished": "2026-12-05T08:10:00+09:00",
+ "dateModified": "2026-12-05T08:10:00+09:00",
+ "inLanguage": "ko-KR",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-kr.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/12/steam-download-slow-fix.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "스팀에 0Mbps나 1Mbps로 표시되는데 고장인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "대개 고장이 아니라 단위와 반올림 때문입니다. 스팀 설정에서 다운로드 속도를 초당 비트로 표시하면 100Mbps 회선도 실제로는 12.5MB/s가 최대라 숫자가 작아 보이고, 순간적으로 0으로 떨어졌다 올라오기도 합니다. 진행률이 1분에 1%라도 오르면 정상 동작으로 보면 됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "대역폭 제한을 풀었는데도 여전히 느립니다",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "그다음 병목은 다운로드 지역(CDN)과 디스크입니다. 작업 관리자 성능 탭에서 디스크 사용량이 100%에 붙어 있으면 받는 속도가 아니라 푸는 속도가 한계이므로, 설치 드라이브를 NVMe로 옮기거나 여유 공간을 확보해야 합니다. 디스크가 조용하다면 지역을 두세 곳 바꿔 비교하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "다운로드 지역을 바꾸면 실제로 빨라지나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "특정 CDN 서버에 접속이 몰리거나 그 서버만 느릴 때는 효과가 큽니다. 반대로 회선 자체가 포화 상태면 지역을 바꿔도 달라지지 않습니다. 변경 후 10~20초는 속도가 들쭉날쭉하니 1분 정도 지켜본 뒤 판단하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "밤에만 유난히 느린 이유가 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "가정용 회선과 CDN 모두 피크 시간대에 혼잡해집니다. 같은 시간에 휴대폰 핫스팟으로 1~2분 받아 보면 회선 문제인지 PC·공유기 문제인지 구분됩니다. 핫스팟에서도 느리면 PC 쪽, 핫스팟에서는 빠르면 공유기나 통신사 구간입니다."
+   }
+  }
+ ]
+}
+</script>

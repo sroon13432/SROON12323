@@ -1,0 +1,155 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🌐 <strong>Fun with Story</strong> · この記事は3言語で提供しています。<br>
+🇰🇷 <a href="https://funwithst.blogspot.com/2026/12/steam-download-slow-fix.html" style="color:#1a56db;text-decoration:none;">한국어</a> · 🇺🇸 <a href="https://funwithst.blogspot.com/2026/12/steam-download-slow-speed-fix.html" style="color:#1a56db;text-decoration:none;">English</a> · 🇯🇵 <strong>日本語</strong> · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">ブログホーム</a></p>
+</div>
+
+<p style="font-size:16px;line-height:1.9;"><strong>Steamのダウンロードが遅いとき、ボトルネックはほぼ3か所のどれかです。</strong>①Steamの帯域制限、②ダウンロード地域(CDN)、③受信したファイルを展開するディスク速度。回線を疑う前にこの3つを見れば、5分で原因が絞れます。</p>
+
+<figure style="margin:0 0 26px;">
+<img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-ja.png" alt="Steamのダウンロードが遅いときの3つのボトルネック（帯域制限・CDN地域・ディスク展開）と1分あたりの切り分け手順" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">Steamが遅い原因は回線ではなく、設定・CDN・ディスクのどれかであることがほとんどです。</figcaption>
+</figure>
+
+<p style="font-size:16px;line-height:1.9;">ダウンロード画面には速度とディスク使用率が並んで表示されます。この2つを同時に見れば、回線が遅いのか、ディスクが遅いのか、Steamが意図的に制限しているのかがほぼ判別できます。以下、上から順に試す7ステップです。</p>
+
+<h2>1. まず単位 — MbpsとMB/sは8倍違う</h2>
+
+<p style="font-size:16px;line-height:1.9;">0Mbpsや1Mbpsのような小さい数字は、故障ではなく<strong>単位</strong>の問題であることが多いです。Steamの設定 → ダウンロードには<strong>ダウンロード速度をビット毎秒で表示する</strong>オプションがあり、これをオンにすると表示が8分の1に見えます。</p>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">回線の公称速度</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">理論上の最大</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">ビット表示での値</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">体感</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">100Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">12.5MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">約100Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10GBで約13分</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">500Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">62.5MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">約500Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10GBで約3分</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">1Gbps</td><td style="border:1px solid #d1d5db;padding:8px;">125MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">約1,000Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">10GBで1〜2分</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">10MB/sで固定</td><td style="border:1px solid #d1d5db;padding:8px;">10MB/s</td><td style="border:1px solid #d1d5db;padding:8px;">約80Mbps</td><td style="border:1px solid #d1d5db;padding:8px;">帯域制限のことが多い</td></tr></tbody></table>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>確認:</strong> 設定でビット表示をオフにしてMB/sで見られるようにし、回線速度を一度測って並べて比べます。回線が12MB/sでSteamも12MB/sなら正常です。</div>
+
+<h2>2. 3分でボトルネックを切り分ける</h2>
+
+<p style="font-size:16px;line-height:1.9;">タスクマネージャー(Ctrl+Shift+Esc) → パフォーマンスをSteamのダウンロードと並べて見ます。</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>ネットワークが低くディスクが100%</strong> — 受信ではなく<strong>展開</strong>が限界です。手順5へ。</li><li><strong>どちらも低い</strong> — Steam側が止まっているか制限中です。手順3〜4へ。</li><li><strong>ネットワークが回線の上限まで出ている</strong> — Steamは正常で回線が限界です。手順6〜7へ。</li></ul>
+
+<p style="font-size:16px;line-height:1.9;">Steamのダウンロード画面の<strong>ディスク使用率</strong>も同じ情報を示します。1分に1%でも進んでいれば動作中なので、キャッシュ削除や再インストールを急がないでください。</p>
+
+<h2>3. Steam側の設定で止められている場合</h2>
+
+<p style="font-size:16px;line-height:1.9;">設定を触っていなくても、アップデートや別PCでのログインで以下の項目が有効になっていることがあります。設定 → ダウンロードで4点を確認します。</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>帯域幅を制限する</strong> — チェックが入っていればその値が上限になります。解除するか回線に合わせて上げます。</li><li><strong>ゲームプレイ中もダウンロードを許可</strong> — オフだとゲーム起動中は実質停止します。</li><li><strong>ダウンロードのスケジュール</strong> — 時間帯が設定されていると、それ以外は進みません。</li><li><strong>同時ダウンロード数</strong> — 複数を同時に受けると合計が分割され、個々が遅く見えます。1件に絞ります。</li></ul>
+
+<p style="font-size:16px;line-height:1.9;">さらに<strong>クライアントベータ</strong>に参加していると、ダウンロードモジュールが異なるビルドで速度低下が報告されています。設定 → インターフェースでベータを解除して比較してください。同じアカウントで別のPCが更新中だと、片方は自動で止まります。</p>
+
+<h2>4. ダウンロード地域(CDN)とキャッシュ</h2>
+
+<p style="font-size:16px;line-height:1.9;">Steamは地域ごとに複数のCDNを持ち、1か所だけ不調ということがよくあります。設定 → ダウンロード → ダウンロード地域で、現在の地域から1〜2個隣へ移して1分ずつ比較します。日本・台湾・香港などを交互に試すと確実です。物理的に近い地域が常に速いとは限りません。</p>
+
+<p style="font-size:16px;line-height:1.9;">地域を変えても同じならキャッシュを削除します。途中まで受けた断片とサーバー情報がずれると、同じファイルを要求し続けて速度が落ちます。ただし削除すると受けかけのゲームは最初からになります。<strong>完全に0B/sで止まっている</strong>ときだけ使ってください。その手順は下の記事にまとめています。</p>
+
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:28px 0;font-size:15px;line-height:1.9;"><p style="margin:0 0 8px;"><strong>あわせて読みたい</strong></p><ul style="margin:0;padding-left:20px;"><li><a href="https://funwithst.blogspot.com/2026/11/steam-download-0-kaiho.html" style="color:#1a56db;">Steamのダウンロードが0B/sで止まったときの解決法 — 5分で突破する7ステップ</a></li><li><a href="https://funwithst.blogspot.com/2026/12/steam-content-server-tsunagaranai.html" style="color:#1a56db;">Steam「コンテンツサーバーに接続できません」解決 — 原因6つと復旧7ステップ</a></li></ul></div>
+
+<h2>5. ディスクがボトルネックのとき</h2>
+
+<p style="font-size:16px;line-height:1.9;">Steamは受信しながら展開します。そのためネットワークが空いているのに速度が上がらないことがよくあります。この場合の限界は回線ではなくインストール先のドライブです。</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>HDD（特にSMR・5,400rpm）</strong> — 大容量の書き込みで数十MB/sまで落ちます。</li><li><strong>USB外付け</strong> — USB 3.0でもランダム書き込みが弱く、インストールで詰まります。</li><li><strong>空き容量不足</strong> — ゲーム容量の1.5倍以上を確保します。パッチは元と複製を並べることがあります。</li><li><strong>ウイルス対策のリアルタイム検査</strong> — 受信ファイルを毎回検査すると大きく低下します。Steamライブラリを除外設定に。</li></ul>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>ヒント:</strong> ダウンロード専用ドライブを分けると、停止も速度低下も減ります。SATA SSDを使っている場合、差が出るのは速度よりインストール時間なので、よく受信するゲームだけNVMeへ移すだけでも体感が変わります。</div>
+
+<h2>6. Wi-Fi・ルーター・VPN</h2>
+
+<p style="font-size:16px;line-height:1.9;">有線では速く無線だけ遅いなら、原因はネットワーク区間にあります。</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li><strong>2.4GHz帯</strong> — 上限が低く周囲が混雑します。5GHzか有線に切り替えます。</li><li><strong>QoS・ペアレンタルコントロール・端末ごとの制限</strong> — この端末が絞られていないか確認します。</li><li><strong>VPN・プロキシ</strong> — 遠い国のサーバーに繋がることがあります。ダウンロード中だけオフにして比較します。</li><li><strong>同じ回線の他の端末</strong> — 動画配信やクラウドバックアップが帯域を分け合っています。</li><li><strong>DNS</strong> — 速度より接続の安定性に影響します。不安定なら公開DNSで比較します。</li></ul>
+
+<h2>7. 回線と時間帯 — 最後の確認</h2>
+
+<p style="font-size:16px;line-height:1.9;">ここまで問題がなければ、残る変数は回線と時間帯です。平日夜の21〜23時は家庭回線とCDNが同時に混雑し、同じ設定でも速度が半分近くまで落ちることがあります。</p>
+
+<p style="font-size:16px;line-height:1.9;">切り分けは簡単です。PCをスマホのテザリングに繋ぎ、同じゲームを1〜2分だけ受信します。テザリングで速ければルーターか回線側、両方遅ければPCのネットワークアダプターやファイアウォール側です。テザリングは通信量を消費するので確認後すぐ切ってください。Steamのログ（logs → content_log.txt）には接続先サーバーが残るので、特定サーバーだけ遅いかの判断に使えます。</p>
+
+<h2>症状別の早見表</h2>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">症状</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">よくある原因</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">まず行うこと</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">0〜1Mbps表示</td><td style="border:1px solid #d1d5db;padding:8px;">ビット表示・丸め</td><td style="border:1px solid #d1d5db;padding:8px;">単位をMB/sに切り替え</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">10MB/s付近で固定</td><td style="border:1px solid #d1d5db;padding:8px;">帯域制限</td><td style="border:1px solid #d1d5db;padding:8px;">制限解除・スケジュール確認</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">ネット低・ディスク100%</td><td style="border:1px solid #d1d5db;padding:8px;">展開・インストール</td><td style="border:1px solid #d1d5db;padding:8px;">NVMe・空き容量・除外設定</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">特定ゲームだけ遅い</td><td style="border:1px solid #d1d5db;padding:8px;">そのファイルのCDN</td><td style="border:1px solid #d1d5db;padding:8px;">ダウンロード地域を変更</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">無線だけ遅い</td><td style="border:1px solid #d1d5db;padding:8px;">2.4GHz・距離・混雑</td><td style="border:1px solid #d1d5db;padding:8px;">5GHzか有線</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">夜だけ遅い</td><td style="border:1px solid #d1d5db;padding:8px;">回線とCDNのピーク</td><td style="border:1px solid #d1d5db;padding:8px;">テザリング比較・時間帯変更</td></tr></tbody></table>
+
+<h2>まとめ — 今日確認する3点</h2>
+
+<ul style="font-size:15px;line-height:1.9;"><li>Steam設定の<strong>帯域制限・スケジュール・同時ダウンロード数</strong>を確認する。</li><li>タスクマネージャーで<strong>ネットワークとディスク</strong>のどちらが飽和しているか見る。</li><li>それでも遅ければ<strong>ダウンロード地域</strong>を2か所試し、最後にテザリングで回線を切り分ける。</li></ul>
+
+<h2>よくある質問</h2>
+<h3>Steamが0Mbpsや1Mbpsと表示されます。故障ですか？</h3>
+<p>多くは故障ではなく単位の問題です。Steamの設定でダウンロード速度をビット毎秒表示にすると、100Mbps回線でも実測12.5MB/sが上限なので数字が小さく見えます。1分で1%でも進んでいれば正常に動作しています。</p>
+<h3>帯域制限を解除しても遅いままです</h3>
+<p>次に見るのはダウンロード地域(CDN)とディスクです。タスクマネージャーでディスク使用率が100%に張り付いていれば、受信ではなく展開が限界です。ディスクが静かなら地域を2〜3か所試して比較してください。</p>
+<h3>ダウンロード地域を変えると速くなりますか？</h3>
+<p>特定のCDNだけ混雑・不調のときは効果が大きいです。回線自体が飽和している場合は変わりません。変更直後は10〜20秒ほど速度が乱れるので、1分ほど待って判断します。</p>
+<h3>夜だけ極端に遅くなるのはなぜですか？</h3>
+<p>家庭回線とCDNの双方が夜に混雑するためです。スマホのテザリングで1〜2分だけ受信して比べると切り分けられます。テザリングで速ければルーターか回線側、両方遅ければPC側です。</p>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Steamのダウンロードが遅い — Steamだけ遅い原因と7つの対処",
+ "description": "回線は正常なのにSteamのダウンロードだけ遅いとき、原因は帯域制限・ダウンロード地域(CDN)・ディスクの展開の3か所にほぼ絞れます。5分で切り分ける7ステップと、Mbps表示の読み方、症状別の早見表をまとめました。まず設定から確認します。回線を疑う前に試す順番も解説。",
+ "image": [
+  "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-ja.png"
+ ],
+ "datePublished": "2026-12-05T08:10:00+09:00",
+ "dateModified": "2026-12-05T08:10:00+09:00",
+ "inLanguage": "ja-JP",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1205/1205-a-ja.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/12/steam-download-osoi-kaishou.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Steamが0Mbpsや1Mbpsと表示されます。故障ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "多くは故障ではなく単位の問題です。Steamの設定でダウンロード速度をビット毎秒表示にすると、100Mbps回線でも実測12.5MB/sが上限なので数字が小さく見えます。1分で1%でも進んでいれば正常に動作しています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "帯域制限を解除しても遅いままです",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "次に見るのはダウンロード地域(CDN)とディスクです。タスクマネージャーでディスク使用率が100%に張り付いていれば、受信ではなく展開が限界です。ディスクが静かなら地域を2〜3か所試して比較してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ダウンロード地域を変えると速くなりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "特定のCDNだけ混雑・不調のときは効果が大きいです。回線自体が飽和している場合は変わりません。変更直後は10〜20秒ほど速度が乱れるので、1分ほど待って判断します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "夜だけ極端に遅くなるのはなぜですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "家庭回線とCDNの双方が夜に混雑するためです。スマホのテザリングで1〜2分だけ受信して比べると切り分けられます。テザリングで速ければルーターか回線側、両方遅ければPC側です。"
+   }
+  }
+ ]
+}
+</script>
