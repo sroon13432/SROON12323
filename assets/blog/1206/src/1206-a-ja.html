@@ -1,0 +1,111 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🌐 <strong>Fun with Story</strong> · この記事は3言語で提供しています。<br>
+🇰🇷 <a href="https://funwithst.blogspot.com/2026/12/steam-purchase-error-fix.html" style="color:#1a56db;text-decoration:none;">한국어</a> · 🇺🇸 <a href="https://funwithst.blogspot.com/2026/12/steam-purchase-error-guide.html" style="color:#1a56db;text-decoration:none;">English</a> · 🇯🇵 <strong>日本語</strong> · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">ブログホーム</a></p>
+</div>
+<p style="font-size:16px;line-height:1.9;"><strong>Steamで購入できない原因は、カードの故障よりも「すでに進行中の取引」とアカウントの状態にあることが多いです。</strong>まず購入履歴で保留中の取引を確認し、次にカードの限度額・海外決済、ウォレット残高、VPNの順に見れば、多くは数分で原因が絞れます。いちばん危険なのは購入ボタンの連打です。</p>
+<figure style="margin:0 0 26px;">
+<img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1206/1206-a-ja.png" alt="Steamの購入が失敗したときに確認する、保留中の取引・カード限度額・ウォレット残高・VPN・アカウント制限の5項目" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">失敗したときは支払い方法を変える前に、この5項目を順番に確認します。</figcaption>
+</figure>
+<p style="font-size:16px;line-height:1.9;">Steamで購入が失敗すると短いメッセージが表示されますが、その文言は決済のどの段階で止まったかを示しています。同じ「購入失敗」でも、承認の拒否、承認待ちの保留、アカウント制限では対処がまったく違います。この記事では、症状ごとに最初に見るべき場所を順番に整理しました。</p>
+<h2>1. メッセージは3種類、原因はそれぞれ別</h2>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">画面のメッセージ</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">実際に起きたこと</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">まずやること</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">予期しないエラーが発生しました</td><td style="border:1px solid #d1d5db;padding:8px;">承認の段階で拒否</td><td style="border:1px solid #d1d5db;padding:8px;">購入履歴を確認し、10分後に一度だけ再試行</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">保留中の取引があります</td><td style="border:1px solid #d1d5db;padding:8px;">承認は送信済み・確定前</td><td style="border:1px solid #d1d5db;padding:8px;">24時間待つ・同じゲームを買い直さない</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">支払い方法が拒否されました</td><td style="border:1px solid #d1d5db;padding:8px;">カード会社かウォレット残高</td><td style="border:1px solid #d1d5db;padding:8px;">カードアプリで限度額と海外決済を確認</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">アカウントでは購入できません</td><td style="border:1px solid #d1d5db;padding:8px;">アカウント制限・地域の不一致</td><td style="border:1px solid #d1d5db;padding:8px;">VPNを切り、1日後に再試行</td></tr></tbody></table>
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>共通ルール:</strong> 失敗の直後に購入を繰り返すのが二重課金の最大の原因です。Steamは失敗した決済もしばらく保留として扱うため、3回押すと3回の承認を試したのと同じになります。</div>
+<h2>2. まず「保留中の取引」を確認する</h2>
+<p style="font-size:16px;line-height:1.9;">Steamクライアント右上のアカウント名 → <strong>アカウント詳細</strong> → <strong>購入履歴</strong>を開きます。購入したゲームが「保留中」「処理中」として残っていれば、決済はすでに送信されています。この状態で買い直すと二重請求になります。</p>
+<ul style="font-size:15px;line-height:1.9;"><li><strong>履歴にある</strong> — 決済は進行中です。通常24時間以内に完了かキャンセルに整理されます。</li><li><strong>履歴にない</strong> — Steamまで届いていません。支払い方法の確認に進みます。</li><li><strong>カードには表示、Steamにはない</strong> — 与信枠の確保(オーソリ)です。通常は自動で解除されます。</li></ul>
+<p style="font-size:16px;line-height:1.9;">銀行・カードアプリで「承認」と「確定」が別に表示されるのも同じ理由です。承認は意思表示、確定は実際の請求です。承認だけが残っている場合は、数日で消えることがほとんどです。</p>
+<h2>3. 支払い方法の確認 — 限度額・海外決済・ウォレット</h2>
+<ul style="font-size:15px;line-height:1.9;"><li><strong>海外決済・オンライン決済の停止</strong> — カード会社のアプリで許可されていないと拒否されます。</li><li><strong>利用限度額</strong> — 月の上限だけでなく、1回あたりの上限も確認します。</li><li><strong>3Dセキュア・ワンタイムパスワード</strong> — 認証画面が開かない、時間切れになると失敗として残ります。</li><li><strong>ウォレット残高不足</strong> — 不足分をカードで補填できない場合があり、そのまま失敗します。</li></ul>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">支払い方法</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">つまりやすい点</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">回避策</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">クレジット・デビットカード</td><td style="border:1px solid #d1d5db;padding:8px;">海外決済停止・3Dセキュア</td><td style="border:1px solid #d1d5db;padding:8px;">カードアプリで許可して再試行</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">Steamウォレット</td><td style="border:1px solid #d1d5db;padding:8px;">残高不足</td><td style="border:1px solid #d1d5db;padding:8px;">不足分をチャージ、またはカード決済に変更</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">PayPalなど</td><td style="border:1px solid #d1d5db;padding:8px;">連携の期限切れ</td><td style="border:1px solid #d1d5db;padding:8px;">連携し直してから決済</td></tr></tbody></table>
+<h2>4. アカウントの状態 — 新規・返金・地域</h2>
+<ul style="font-size:15px;line-height:1.9;"><li><strong>作成直後のアカウント</strong> — 最初の有料購入は確認のため保留されることがあります。</li><li><strong>返金の繰り返し</strong> — 返金は「プレイ2時間未満・購入から14日以内」が基本ですが、短期間の繰り返しは監視対象になります。</li><li><strong>接続地域とカードの発行国が違う</strong> — 旅行中やVPN使用時に起こりやすいです。</li><li><strong>支払い方法を何度も変更</strong> — 複数のカードを入れ替えるとセキュリティ確認が入ります。</li></ul>
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>注意:</strong> 制限が出ている状態で同じカードを押し続けると、カード会社側でも不審な取引と判定され止められることがあります。1回失敗したら数時間は間を空けてください。</div>
+<h2>5. クライアント・ブラウザ・VPN</h2>
+<ol style="font-size:15px;line-height:1.9;"><li>VPN・プロキシを切る(海外IPは拒否の最短ルートです)。</li><li>クライアントの決済画面が固まる場合は、ブラウザのストアから購入してみる。</li><li>スマホアプリから購入する(ストア決済は承認経路が異なります)。</li><li>決済ページが以前の失敗状態を引き継ぐ場合は、Cookieを削除する。</li><li>ログインし直して決済トークンを更新する。</li></ol>
+<h2>6. 症状別の早見表</h2>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;"><thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">症状</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">よくある原因</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">すぐやること</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:8px;">購入ボタンで画面が閉じる</td><td style="border:1px solid #d1d5db;padding:8px;">クライアント決済画面の不具合</td><td style="border:1px solid #d1d5db;padding:8px;">ブラウザかアプリで購入</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">同じエラーが3回続く</td><td style="border:1px solid #d1d5db;padding:8px;">保留取引の積み上がり</td><td style="border:1px solid #d1d5db;padding:8px;">購入履歴を確認し24時間待つ</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">カード通知は来たのにゲームがない</td><td style="border:1px solid #d1d5db;padding:8px;">オーソリ(与信確保)</td><td style="border:1px solid #d1d5db;padding:8px;">カード会社に確認、解除を待つ</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">特定のゲームだけ失敗</td><td style="border:1px solid #d1d5db;padding:8px;">地域・年齢区分の制限</td><td style="border:1px solid #d1d5db;padding:8px;">別エディションを確認</td></tr><tr><td style="border:1px solid #d1d5db;padding:8px;">チャージはできるが購入できない</td><td style="border:1px solid #d1d5db;padding:8px;">残高不足かアカウント制限</td><td style="border:1px solid #d1d5db;padding:8px;">金額を確認しサポートへ</td></tr></tbody></table>
+<h2>7. 二重課金を防ぐチェックリスト</h2>
+<ul style="font-size:15px;line-height:1.9;"><li>再試行の前に必ず購入履歴を開く。</li><li>失敗直後は10分、保留中なら24時間待つ。</li><li>カードアプリで「承認」と「確定」を区別して見る。</li><li>VPNとポップアップブロックを切り、1回だけ再試行する。</li><li>2回続けて失敗したら、カードを変えずにサポートへ連絡する。</li></ul>
+<p style="font-size:16px;line-height:1.9;">決済が通ったら、インストール先の空き容量も確認してください。空きが足りないと、購入は成功してもインストールで止まります。これは決済とは別の問題です。</p>
+<h2>よくある質問</h2>
+<h3>「予期しないエラーが発生しました」と出たら料金は引かれていますか?</h3>
+<p>多くの場合は承認の段階で拒否されており、実際の請求は発生していません。ただしカード会社によっては与信枠の確保が1日ほど残ることがあります。Steamの購入履歴とカード会社のアプリを両方確認し、どちらも失敗または記録なしであれば購入は成立していません。</p>
+<h3>保留中の取引はどのくらい待てばよいですか?</h3>
+<p>Steamは保留した決済を通常24時間以内に整理します。その間に同じゲームを買い直すと二重課金になることがあるため、必ず購入履歴を確認してからにしてください。24時間を過ぎても残る場合は、注文情報を添えてサポートへ問い合わせます。カード会社側の解除は営業日で3〜7日かかることがあります。</p>
+<h3>Steamウォレットで払えばエラーは出ませんか?</h3>
+<p>カード承認の段階で止まっている場合は、ウォレット残高での支払いが回避策になります。ただし残高が税込の合計額に足りないと失敗するため、先に金額を確認してください。返金は元の支払い方法に戻るのが原則です。</p>
+<h3>「アカウントでは購入できません」と出るのはなぜですか?</h3>
+<p>支払い方法を最近変更した、カードの発行国と接続地域が違う、短期間に返金を繰り返した、といった場合に一時的な制限がかかります。VPNを切り、1日置いて一度だけ再試行し、それでも同じならエラー画面と購入履歴を添えてサポートに連絡してください。</p>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:28px 0;font-size:15px;line-height:1.9;"><p style="margin:0 0 8px;"><strong>あわせて読みたい</strong></p><ul style="margin:0;padding-left:20px;"><li><a href="https://funwithst.blogspot.com/2026/11/steam-disk-write-error-kaishou.html" style="color:#1a56db;">Steam ディスク書き込みエラー解決 — インストール・更新が失敗するときの7つの対処</a></li><li><a href="https://funwithst.blogspot.com/2026/12/steam-content-server-tsunagaranai.html" style="color:#1a56db;">Steam「コンテンツサーバーに接続できません」解決 — 原因6つと復旧7ステップ</a></li></ul></div>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Steam 購入エラー「予期しないエラー」の原因と対処7ステップ",
+ "description": "Steamで購入できないときの確認順をまとめました。まず購入履歴で保留中の取引を確認し、次にカードの限度額と海外決済の設定、ウォレット残高、VPN、アカウント制限の順に、症状別の診断表とチェックリストで二重課金を防ぐ7ステップの手順を、初心者にもわかるように解説しています。",
+ "image": [
+  "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1206/1206-a-ja.png"
+ ],
+ "datePublished": "2026-12-06T08:00:00+09:00",
+ "dateModified": "2026-12-06T08:00:00+09:00",
+ "inLanguage": "ja-JP",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1206/1206-a-ja.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/12/steam-kounyu-error-kaishou.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "「予期しないエラーが発生しました」と出たら料金は引かれていますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "多くの場合は承認の段階で拒否されており、実際の請求は発生していません。ただしカード会社によっては与信枠の確保が1日ほど残ることがあります。Steamの購入履歴とカード会社のアプリを両方確認し、どちらも失敗または記録なしであれば購入は成立していません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "保留中の取引はどのくらい待てばよいですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Steamは保留した決済を通常24時間以内に整理します。その間に同じゲームを買い直すと二重課金になることがあるため、必ず購入履歴を確認してからにしてください。24時間を過ぎても残る場合は、注文情報を添えてサポートへ問い合わせます。カード会社側の解除は営業日で3〜7日かかることがあります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Steamウォレットで払えばエラーは出ませんか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "カード承認の段階で止まっている場合は、ウォレット残高での支払いが回避策になります。ただし残高が税込の合計額に足りないと失敗するため、先に金額を確認してください。返金は元の支払い方法に戻るのが原則です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "「アカウントでは購入できません」と出るのはなぜですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "支払い方法を最近変更した、カードの発行国と接続地域が違う、短期間に返金を繰り返した、といった場合に一時的な制限がかかります。VPNを切り、1日置いて一度だけ再試行し、それでも同じならエラー画面と購入履歴を添えてサポートに連絡してください。"
+   }
+  }
+ ]
+}
+</script>
