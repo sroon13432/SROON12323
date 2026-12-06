@@ -1,0 +1,217 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🇯🇵 <strong>Fun with Story</strong>｜日本語で読むゲーム攻略・トラブル解決ガイド · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">ブログホーム</a></p>
+</div>
+
+<p style="font-size:16px;line-height:1.9;">Xbox アプリでゲームをインストールしようとしたら、<strong>「インストールが停止しました」と 0x80073CF9</strong> が出る場合があります。結論から言うと、このコードはゲームファイルの問題ではなく <strong>Windows がアプリパッケージをインストール・登録する段階で失敗した</strong>という意味で、原因は <strong>① 保存先ドライブ、② WindowsApps フォルダの権限、③ Gaming Services の不具合、④ ストアのキャッシュ、⑤ システムファイルの破損</strong> の5つにほぼ絞られます。この記事では <strong>キャッシュ → 保存先 → アプリ修復 → Gaming Services → システムファイル</strong> の順に切り分ける7ステップをまとめました。</p>
+
+<figure style="margin:0 0 26px;">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgebktH0r3-sgqrm9F3s2hF6JinIW8Ngk-qBdNUaF9zeLTh6LhDWf1UaEE58Piz8MBEywNTxZNQCwI5SXS1U8UMjpnuEI0pwjbtkv-LlUPDTw-riBDGnAqxUN1GNCXfRO3wNU0GuPy3Spm_g-1y7pdFXpbEbvWm_GyyAX4ktAuraxEyPg_Gx36qzwNPyylH/s1600/1130-a-ja.png" alt="Xbox アプリ 0x80073CF9 インストールエラーの原因4つと確認順序を示したカード" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">0x80073CF9はゲームの破損ではなく、Windowsがアプリを登録できなかったという合図です。上から順に確認してください。</figcaption>
+</figure>
+
+<p style="font-size:16px;line-height:1.9;">大切なのは<strong>順番</strong>です。ゲームを削除して再ダウンロードから始めると、原因が保存先や権限だった場合に同じ場所で何度も失敗します。下の表で自分の症状を確認し、そのステップへ進んでください。Windows の再インストールは7ステップの後でかまいません。</p>
+
+<h2>1. 0x80073CF9 が示すもの</h2>
+<p>これはマイクロソフトが「アプリのインストール失敗」に使う汎用コードです。そのため検索すると無数の解決策が出てきますが、実際には <strong>ストアアプリのインストールを担う構成要素のどれかが正常に動いていない</strong>という意味です。ゲームデータが壊れていることは稀で、再インストールでは直りにくいのが特徴です。</p>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;">
+<thead><tr style="background:#f3f4f6;">
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">画面の症状</th>
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">疑う場所</th>
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">まず見るステップ</th>
+</tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">インストールを押して<strong>数秒で失敗</strong></td><td style="border:1px solid #d1d5db;padding:8px;">保存先・フォルダ権限・Gaming Services</td><td style="border:1px solid #d1d5db;padding:8px;">2〜4</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">数GB 進んで<strong>途中で失敗</strong></td><td style="border:1px solid #d1d5db;padding:8px;">空き容量・ドライブ形式・キャッシュ</td><td style="border:1px solid #d1d5db;padding:8px;">3</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;"><strong>特定のゲームだけ</strong>失敗</td><td style="border:1px solid #d1d5db;padding:8px;">そのタイトルの残留インストール情報</td><td style="border:1px solid #d1d5db;padding:8px;">4・7</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;"><strong>Xbox アプリ本体の更新</strong>が失敗</td><td style="border:1px solid #d1d5db;padding:8px;">ストアのキャッシュ・システムファイル</td><td style="border:1px solid #d1d5db;padding:8px;">1・5</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;"><strong>追加ドライブ（D:、E:）だけ</strong>失敗</td><td style="border:1px solid #d1d5db;padding:8px;">WindowsApps の権限・NTFS かどうか</td><td style="border:1px solid #d1d5db;padding:8px;">2・6</td></tr>
+</tbody>
+</table>
+<p><strong>一行でまとめると</strong>、押してすぐ失敗は権限かサービス、途中で失敗は容量か形式、アプリ更新だけ失敗はストアかシステムファイルです。</p>
+
+<h2>2. ステップ1 — ストアのキャッシュとアカウントを確認</h2>
+<p>Xbox アプリはストアと同じ経路でインストールします。ストアのキャッシュが壊れると、Xbox アプリだけが失敗する形になります。</p>
+<ol>
+<li>Xbox アプリと Microsoft Store を完全に終了します。</li>
+<li><code>Win + R</code> を押し、<code>wsreset.exe</code> と入力して Enter。</li>
+<li>黒い画面が一瞬出てストアが自動で開きます。このとき <strong>Xbox アプリと同じ Microsoft アカウント</strong>でサインインしているか確認します。</li>
+<li>ストア左下の <strong>ライブラリ → 更新プログラムを取得</strong> で保留中の更新をすべて適用します。</li>
+</ol>
+<p>アカウントが違うだけで同じコードが出ます。ゲームパスの購読アカウントとストアのサインインが一致しているかも確認してください。</p>
+
+<h2>3. ステップ2 — 保存先を C: ドライブに戻す（最も効く対処）</h2>
+<p>2台目の SSD や外付けドライブに入れるときに特に多く発生します。Windows はアプリを入れる際にドライブ直下へ <code>WindowsApps</code> フォルダを作り、システム権限を付けます。この処理が一度ずれると、そのドライブへのインストールはすべて失敗します。</p>
+<ol>
+<li><strong>設定 → システム → 記憶域 → 詳細な記憶域の設定 → 新しいコンテンツの保存先</strong> を開きます。</li>
+<li>「新しいアプリは次の場所に保存」を <strong>C:</strong> に変更します。</li>
+<li>Xbox アプリの <strong>設定 → 一般</strong> で「既定のインストール先」も C: に合わせます。</li>
+<li>もう一度インストールします。C: で成功すれば <strong>原因は追加ドライブ</strong>で確定です。</li>
+</ol>
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;">
+<thead><tr style="background:#f3f4f6;">
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">ドライブの条件</th>
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">可否</th>
+<th style="border:1px solid #d1d5db;padding:8px;text-align:left;">説明</th>
+</tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">内蔵 SSD・NTFS</td><td style="border:1px solid #d1d5db;padding:8px;">可</td><td style="border:1px solid #d1d5db;padding:8px;">最も安全</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">外付け SSD・NTFS</td><td style="border:1px solid #d1d5db;padding:8px;">可（不安定）</td><td style="border:1px solid #d1d5db;padding:8px;">接続が切れると失敗</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">exFAT / FAT32</td><td style="border:1px solid #d1d5db;padding:8px;">不可</td><td style="border:1px solid #d1d5db;padding:8px;">必要な権限を保持できない</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">ネットワークドライブ・USBメモリ</td><td style="border:1px solid #d1d5db;padding:8px;">不可</td><td style="border:1px solid #d1d5db;padding:8px;">そもそも対象外</td></tr>
+</tbody>
+</table>
+
+<h2>4. ステップ3 — ストアと Xbox アプリの修復・リセット</h2>
+<ol>
+<li><strong>設定 → アプリ → インストールされているアプリ</strong> で <strong>Microsoft Store</strong> の「&hellip;」→ <strong>詳細オプション</strong> を開きます。</li>
+<li><strong>修復</strong>を押して試し、だめなら<strong>リセット</strong>を押します。</li>
+<li><strong>Xbox</strong> アプリも同じ手順で修復 → リセットします。</li>
+<li>再起動し、Xbox アプリにサインインし直してからインストールします。</li>
+</ol>
+<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;">
+<strong>リセットで消えるのはアプリの設定だけ</strong><br>
+インストール済みのゲームは残りますが、サインインはやり直しになります。修復で直る例も多いので、まず修復から試してください。
+</div>
+
+<h2>5. ステップ4 — Gaming Services を再インストール</h2>
+<p>ゲームパスのインストールを実際に管理しているのが <strong>Gaming Services</strong> です。これが壊れると、<strong>他のストアアプリは入るのに Xbox のゲームだけ失敗する</strong>という特徴的な症状になります。</p>
+<ol>
+<li>スタートを右クリックし、<strong>ターミナル（管理者）</strong>または <strong>PowerShell（管理者）</strong>を開きます。</li>
+<li>次を実行します。<br><code>get-appxpackage Microsoft.GamingServices | remove-AppxPackage -allusers</code></li>
+<li>いったん閉じ、管理者 PowerShell で次を実行してストアのページを開きます。<br><code>start ms-windows-store://pdp/?productid=9MWPM2CQNLHN</code></li>
+<li><strong>インストール</strong>を押し、ユーザーアカウント制御の画面で<strong>はい</strong>を選びます。</li>
+<li>完了後に再起動し、Xbox アプリから再インストールします。</li>
+</ol>
+<p>1つ目のコマンドで「パッケージが見つかりません」と出たら、すでに削除済みなので3番から進めてください。</p>
+
+<h2>6. ステップ5 — Windows のシステムファイルを検査</h2>
+<ol>
+<li>管理者としてコマンドプロンプトを開きます。</li>
+<li><code>DISM /Online /Cleanup-Image /RestoreHealth</code> を実行し、終わるまで待ちます（5〜20分）。</li>
+<li>続けて <code>sfc /scannow</code> を実行します。</li>
+<li>再起動してからインストールをやり直します。</li>
+</ol>
+<p>「整合性違反は見つかりませんでした」と出ても失敗ではなく、その時点で破損がなかったという意味です。次のステップへ進んでください。</p>
+
+<h2>7. ステップ6 — WindowsApps フォルダとドライブ文字の確認</h2>
+<p>追加ドライブだけ失敗するなら、ほぼこれが原因です。権限に触れる手順なので順番を守ってください。</p>
+<ul>
+<li>そのドライブ直下に <code>WindowsApps</code> フォルダがあるか確認します。なければインストール時に自動で作られるので、手動で作る必要はありません。</li>
+<li>フォルダがあるのに<strong>アクセスが拒否される</strong>場合は、そのドライブのアプリ登録が壊れています。ドライブ内のゲームをいったん削除（セーブは退避）し、次回インストール時に作り直させてください。</li>
+<li><strong>所有者や権限を手で編集するのは最終手段</strong>です。1か所誤ると他のアプリも入らなくなるため、ステップ2（C: に入れる）で回避するほうが安全です。</li>
+<li>ドライブ文字を変えたことがある場合（D: → E: など）は元に戻して再起動してください。文字の変更だけでもこのコードは出ます。</li>
+</ul>
+
+<h2>8. ステップ7 — Windows のビルド確認と最終手段</h2>
+<p>ここまでで変わらないなら、アプリではなく Windows 自体のバージョンを疑います。極端に古いビルドや未完成のビルドで、ストアからのインストールが繰り返し失敗する例が報告されています。</p>
+<ol>
+<li><code>Win + R</code> → <code>winver</code> でビルド番号を確認します。</li>
+<li><strong>設定 → Windows Update → 更新プログラムのチェック</strong> で提供されているものをすべて適用します。</li>
+<li>それでもだめなら、Microsoft 公式 ISO で<strong>インプレース修復（上書きアップグレード）</strong>を実行します。個人ファイルとインストール済みアプリは保持されます。</li>
+<li>特定のゲームだけ失敗する場合は、そのタイトルだけ整理します。Xbox アプリ → マイ ライブラリ → 該当ゲーム → 管理 → <strong>アンイストール</strong>、再起動してから再インストール。</li>
+</ol>
+<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;">
+<strong>サポートに問い合わせる場合</strong><br>
+「0x80073CF9」と、試した内容（キャッシュ・保存先・修復・Gaming Services・DISM/SFC・winver のビルド）をそのまま伝えてください。同じ手順を最初から繰り返さずに済みます。
+</div>
+
+<h2>9. 3分チェックリスト</h2>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:20px 0;font-size:15px;line-height:2;">
+&#9744; wsreset.exe でストアのキャッシュを消した<br>
+&#9744; ストアと Xbox アプリが同じアカウントでサインインしている<br>
+&#9744; 新しいアプリの保存先と Xbox の既定の保存先を C: にした<br>
+&#9744; 保存先が NTFS で、空き容量がゲームの2倍以上ある<br>
+&#9744; ストアと Xbox アプリを修復（必要ならリセット）した<br>
+&#9744; Gaming Services を削除してストアから入れ直した<br>
+&#9744; DISM /Online /Cleanup-Image /RestoreHealth と sfc /scannow を実行した<br>
+&#9744; ドライブ文字を変えておらず、winver のビルドが最新
+</div>
+<p>多くの場合はステップ2（保存先）とステップ4（Gaming Services）で解決します。この2つだけでも先に試す価値があります。</p>
+
+<h2>よくある質問</h2>
+<h3>0x80073CF9 はゲームファイルが壊れたという意味ですか？</h3>
+<p>いいえ。Windows がアプリパッケージをインストール・登録する段階で失敗したという汎用コードです。ゲームを削除する前に、保存先・WindowsApps の権限・Gaming Services を確認してください。</p>
+<h3>ゲームを削除して再インストールすれば直りますか？</h3>
+<p>多くの場合は直りません。原因がインストール経路（ドライブ・権限・Gaming Services）にあると、同じ地点でまた失敗します。ステップ2の保存先変更とステップ4の Gaming Services 再インストールを先に試してください。</p>
+<h3>追加 SSD にだけインストールできません。どうすればいいですか？</h3>
+<p>そのドライブが NTFS か、空き容量がゲームの2倍以上あるか、ドライブ文字を変えていないかを確認してください。急ぐ場合は C: に入れて後から移動するのが確実です。</p>
+<h3>DISM と sfc を実行しても何も表示されません。失敗ですか？</h3>
+<p>いいえ。破損が見つからなかったという正常な結果です。次のステップへ進み、それでも直らない場合は winver でビルドを確認し、更新またはインプレース修復を検討してください。</p>
+
+<h2>あわせて読みたい</h2>
+<ul>
+<li><a href="https://funwithst.blogspot.com/2026/11/steam-disk-write-error-kaishou.html">Steamのディスク書き込みエラー｜インストール・更新が止まる時の7手順</a></li>
+<li><a href="https://funwithst.blogspot.com/2026/11/epic-games-launcher-0mbps-kaishou.html">Epic Games ランチャー ダウンロード 0MB/s の原因と解決7ステップ</a></li>
+</ul>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Xbox アプリ 0x80073CF9 インストールエラーの原因と解決7ステップ",
+ "description": "Xbox アプリでゲームが0x80073CF9でインストールできないときは、保存先ドライブ・WindowsAppsの権限・Gaming Services・システムファイルの順に確認します。7ステップで整理しました。",
+ "image": [
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgebktH0r3-sgqrm9F3s2hF6JinIW8Ngk-qBdNUaF9zeLTh6LhDWf1UaEE58Piz8MBEywNTxZNQCwI5SXS1U8UMjpnuEI0pwjbtkv-LlUPDTw-riBDGnAqxUN1GNCXfRO3wNU0GuPy3Spm_g-1y7pdFXpbEbvWm_GyyAX4ktAuraxEyPg_Gx36qzwNPyylH/s1600/1130-a-ja.png"
+ ],
+ "datePublished": "2026-11-30T08:20:00+09:00",
+ "dateModified": "2026-11-30T08:20:00+09:00",
+ "inLanguage": "ja-JP",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgebktH0r3-sgqrm9F3s2hF6JinIW8Ngk-qBdNUaF9zeLTh6LhDWf1UaEE58Piz8MBEywNTxZNQCwI5SXS1U8UMjpnuEI0pwjbtkv-LlUPDTw-riBDGnAqxUN1GNCXfRO3wNU0GuPy3Spm_g-1y7pdFXpbEbvWm_GyyAX4ktAuraxEyPg_Gx36qzwNPyylH/s1600/1130-a-ja.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/11/xbox-app-0x80073cf9-kaishou.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "0x80073CF9 はゲームファイルが壊れたという意味ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。Windows がアプリパッケージをインストール・登録する段階で失敗したという汎用コードです。ゲームを削除する前に、保存先・WindowsApps の権限・Gaming Services を確認してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ゲームを削除して再インストールすれば直りますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "多くの場合は直りません。原因がインストール経路（ドライブ・権限・Gaming Services）にあると、同じ地点でまた失敗します。ステップ2の保存先変更とステップ4の Gaming Services 再インストールを先に試してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "追加 SSD にだけインストールできません。どうすればいいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "そのドライブが NTFS か、空き容量がゲームの2倍以上あるか、ドライブ文字を変えていないかを確認してください。急ぐ場合は C: に入れて後から移動するのが確実です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "DISM と sfc を実行しても何も表示されません。失敗ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。破損が見つからなかったという正常な結果です。次のステップへ進み、それでも直らない場合は winver でビルドを確認し、更新またはインプレース修復を検討してください。"
+   }
+  }
+ ]
+}
+</script>
