@@ -1,0 +1,192 @@
+<div style="background:#f4f7ff;border:1px solid #d8e3ff;border-radius:10px;padding:14px 16px;margin:0 0 24px;font-size:14px;line-height:1.8;">
+<p style="margin:0;">🌐 <strong>Fun with Story</strong> · This post is available in 3 languages.<br>
+🇰🇷 <a href="https://funwithst.blogspot.com/2026/12/steam-missing-executable-error-fix.html" style="color:#1a56db;text-decoration:none;">한국어</a> · 🇺🇸 <strong>English</strong> · 🇯🇵 <a href="https://funwithst.blogspot.com/2026/12/steam-missing-executable-kaishou.html" style="color:#1a56db;text-decoration:none;">日本語</a> · 🏠 <a href="https://funwithst.blogspot.com/" style="color:#1a56db;text-decoration:none;">Blog home</a></p>
+</div>
+
+<p style="font-size:16px;line-height:1.9;">When Steam shows <strong>“Failed to Start Game (Missing Executable)”</strong>, your game has not been deleted. Steam simply cannot find the <code>.exe</code> file it expects, and in most cases the cause is <strong>an antivirus that quarantined the game’s executable</strong> or <strong>an update that stopped halfway</strong>. So the order that actually works is <strong>restore from quarantine → exclude the game folder → verify integrity</strong>, not a full reinstall. Most cases finish in 10–30 minutes.</p>
+
+<figure style="margin:0 0 26px;">
+<img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1203/1203-a-en.png" alt="Infographic listing 5 causes and 7 fix steps for the Steam Missing Executable error" width="1200" height="675" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">
+<figcaption style="font-size:13px;color:#64748b;margin-top:8px;line-height:1.6;">The game is still installed — Steam just cannot find the executable its manifest points to. Remove the cause first, then restore the file.</figcaption>
+</figure>
+
+<p style="font-size:16px;line-height:1.9;">Steam launches a game by reading <code>steamapps\appmanifest_&lt;AppID&gt;.acf</code>, the small manifest that records where the game is installed and which executable to run. If that <code>.exe</code> is gone, unreadable, or the manifest itself is corrupted, Steam refuses to launch even when the folder still holds tens of gigabytes. That is why the cheap fix — replacing one file — beats a 60 GB reinstall in almost every case.</p>
+
+<h2>1. First, identify which failure you actually have</h2>
+
+<p style="font-size:16px;line-height:1.9;">Several different problems look like “the game won’t start.” The first move is different for each, so read the exact message.</p>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;">
+<thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Message on screen</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">What it really means</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">First move</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Missing Executable / Failed to Start Game</td><td style="border:1px solid #d1d5db;padding:8px;">The .exe named in the manifest is missing or unreadable</td><td style="border:1px solid #d1d5db;padding:8px;">Check quarantine, then verify files</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Executable not found (Proton / Linux / Steam Deck)</td><td style="border:1px solid #d1d5db;padding:8px;">The path inside the compatibility prefix is wrong</td><td style="border:1px solid #d1d5db;padding:8px;">Change compatibility tool, re-verify</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Stuck on “Running” with no window</td><td style="border:1px solid #d1d5db;padding:8px;">The process is alive but the window never appears</td><td style="border:1px solid #d1d5db;padding:8px;">End the process, relaunch</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Game shows as not installed, folder still there</td><td style="border:1px solid #d1d5db;padding:8px;">Steam lost the install manifest</td><td style="border:1px solid #d1d5db;padding:8px;">Start install into the same library</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Download fails with a disk write error</td><td style="border:1px solid #d1d5db;padding:8px;">Space, permissions, or drive problem</td><td style="border:1px solid #d1d5db;padding:8px;">Free space, then retry</td></tr>
+</tbody></table>
+
+<div style="border-left:4px solid #2563eb;background:#f8fafc;padding:14px 16px;margin:20px 0;font-size:15px;line-height:1.8;"><strong>Do not mix these up:</strong> “not installed” is a manifest problem, while “missing executable” is a file problem. The order of steps differs.</div>
+
+<h2>2. The five causes behind it</h2>
+
+<h3>① Your antivirus quarantined the executable (most common)</h3>
+
+<p style="font-size:16px;line-height:1.9;">Game executables carry anti-cheat and DRM code that behaves like malware to a scanner. Valve lists quarantine as a leading cause. The signature pattern: <strong>the game folder looks complete, only the .exe is gone, and reinstalling brings it back for a day or two</strong>. It often starts right after a virus-definition update or a game patch that rewrote the file.</p>
+
+<h3>② An interrupted update left half a patch</h3>
+
+<p style="font-size:16px;line-height:1.9;">If the PC slept mid-patch, the drive filled up, or you force-closed Steam while it was writing, the new executable never landed but the update still shows as complete. You end up with a half-installed game that Steam believes is fine.</p>
+
+<h3>③ The manifest is corrupted (0 bytes)</h3>
+
+<p style="font-size:16px;line-height:1.9;">A damaged <code>appmanifest_&lt;AppID&gt;.acf</code> means Steam cannot read the install state or launch path. Verify will either fail silently or claim the game is not installed. Check the file size in Explorer — <strong>0 KB</strong> confirms it.</p>
+
+<h3>④ The library folder moved or the drive letter changed</h3>
+
+<p style="font-size:16px;line-height:1.9;">Cutting a library to another drive, or an external SSD that gets a different letter, breaks the recorded path. Re-adding the library folder in Steam’s storage settings usually fixes recognition.</p>
+
+<h3>⑤ Another program is holding the file, or launch options are stale</h3>
+
+<p style="font-size:16px;line-height:1.9;">Overlays (replay, capture), file-sync clients (OneDrive, backup tools), and “game boosters” can lock the executable. A leftover launch option pointing at an old mod launcher, or an active beta branch that does not match the build, produces the same message.</p>
+
+<h2>3. The seven fix steps, in order</h2>
+
+<h3>Step 1. Check quarantine and restore the file</h3>
+
+<p style="font-size:16px;line-height:1.9;">Windows Security → <strong>Virus &amp; threat protection → Protection history</strong>. Look for a detection naming the game or a file inside <code>steamapps</code>. Open it → <strong>Actions → Restore</strong>. On third-party AV, find the quarantine or virus chest and restore there.</p>
+
+<h3>Step 2. Exclude that one game folder</h3>
+
+<p style="font-size:16px;line-height:1.9;">Restoring alone only lasts until the next scan. Right-click the game → <strong>Properties → Installed Files → Browse</strong> to get the real folder, then add <strong>that folder only</strong> to exclusions. Do not exclude a whole drive or the entire Steam library, and do not turn off real-time protection. A built-in Game Mode is a safer alternative where available.</p>
+
+<h3>Step 3. Restart the PC and Steam completely</h3>
+
+<p style="font-size:16px;line-height:1.9;">Release any file locks first. Exit Steam from the tray, confirm in Task Manager that <code>steam.exe</code> and <code>steamwebhelper.exe</code> are gone, then reboot.</p>
+
+<h3>Step 4. Verify integrity of game files</h3>
+
+<p style="font-size:16px;line-height:1.9;">Library → right-click the game → <strong>Properties → Installed Files → Verify integrity of game files</strong>. Steam compares the manifest with what is on disk and re-downloads only what is missing. Usually that is a few hundred megabytes, and save files are untouched. Avoid running a full virus scan or defrag at the same time.</p>
+
+<h3>Step 5. Look at the install folder yourself</h3>
+
+<p style="font-size:16px;line-height:1.9;">If the error returns after verification, open the folder and check for the <code>.exe</code>. Games that keep it in <code>Binaries\Win64</code> or <code>bin\x64</code> will fail when the manifest points elsewhere. Do not move files by hand — go to step 6.</p>
+
+<h3>Step 6. Let Steam rebuild the manifest</h3>
+
+<p style="font-size:16px;line-height:1.9;">With Steam fully closed, back up and delete <code>steamapps\appmanifest_&lt;AppID&gt;.acf</code> (the AppID is the number in the store URL). Restart Steam: the game now shows as not installed. Press <strong>Install</strong> and choose the <strong>same drive and same folder</strong> — Steam discovers the existing files and downloads only what is missing.</p>
+
+<h3>Step 7. Clear launch options and beta, then reinstall last</h3>
+
+<p style="font-size:16px;line-height:1.9;">Empty the <strong>Launch Options</strong> field, set beta participation to <strong>None</strong>, and re-add the library folder if the path changed. Only then delete and reinstall the single game — and make sure step 2 is done first, or the new executable will be quarantined again.</p>
+
+<h2>4. Three-minute diagnosis table</h2>
+
+<table style="border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;">
+<thead><tr><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">What you see</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">Most likely cause</th><th style="border:1px solid #d1d5db;padding:8px;text-align:left;background:#f3f4f6;">What to do now</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Only the .exe is missing</td><td style="border:1px solid #d1d5db;padding:8px;">Antivirus quarantine ①</td><td style="border:1px solid #d1d5db;padding:8px;">Restore, then exclude the folder</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Works after reinstall, breaks again tomorrow</td><td style="border:1px solid #d1d5db;padding:8px;">Quarantine ① without exclusion</td><td style="border:1px solid #d1d5db;padding:8px;">Step 2 is the actual fix</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Verify ends with “not installed”</td><td style="border:1px solid #d1d5db;padding:8px;">Corrupted manifest ③</td><td style="border:1px solid #d1d5db;padding:8px;">Step 6 manifest rebuild</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">Started after moving drives</td><td style="border:1px solid #d1d5db;padding:8px;">Path mismatch ④</td><td style="border:1px solid #d1d5db;padding:8px;">Re-add the library folder</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">One game only, after joining beta</td><td style="border:1px solid #d1d5db;padding:8px;">Beta or launch options ⑤</td><td style="border:1px solid #d1d5db;padding:8px;">Step 7 reset</td></tr>
+<tr><td style="border:1px solid #d1d5db;padding:8px;">You closed the window mid-update</td><td style="border:1px solid #d1d5db;padding:8px;">Interrupted patch ②</td><td style="border:1px solid #d1d5db;padding:8px;">Step 4 verify</td></tr>
+</tbody></table>
+
+<h2>5. When the file keeps disappearing after a reinstall</h2>
+
+<p style="font-size:16px;line-height:1.9;">Then something is deleting the file every time. It is almost always an <strong>anti-cheat false positive</strong>; corporate endpoint security or an auto-cleanup tool can do it too. Record three things:</p>
+
+<ul style="font-size:15px;line-height:1.9;"><li>The <strong>detection name and exact path</strong> — generic names like “Trojan:Win32/Wacatac” on a game .exe are a classic false positive.</li><li>Report it to the AV vendor (false-positive form) and to Valve from the store page.</li><li>Until it is fixed, keep only that game folder excluded, with real-time protection <strong>on</strong>.</li></ul>
+
+<h2>6. Checklist to stop it coming back</h2>
+
+<ul style="font-size:15px;line-height:1.9;"><li>Is the game folder in your AV exclusions?</li><li>Do you avoid sleep and shutdown during updates?</li><li>Does the game drive keep at least 10% free?</li><li>Did you re-point Steam after changing a drive letter?</li><li>Is the beta branch off unless you need it?</li><li>Do you test one launch after each AV definition update?</li><li>Do you keep a copy of the <code>.acf</code> and your save folder?</li></ul>
+
+<h2>7. Related problems worth checking next</h2>
+
+<p style="font-size:16px;line-height:1.9;">If the game launches but saves fail or a cloud warning appears, the executable is not the issue — check the save path and sync instead.</p>
+
+<h2>FAQ</h2>
+<h3>I restored the file and excluded it, but it disappears again the next day.</h3>
+<p>Usually the exclusion was added to a parent folder or the wrong path. Find the detection name in protection history, add the game’s actual install folder, then run verify integrity once more.</p>
+<h3>Verify says “1 file failed to validate.” Is that a problem?</h3>
+<p>If it is a local config file, the game can run perfectly without it. Judge by whether the game launches, not by the message. If it launches and then loses its .exe again, return to the quarantine check.</p>
+<h3>The error appeared after I moved the game folder to another drive.</h3>
+<p>The manifest still points at the old path. Re-add the library folder in Steam’s storage settings, confirm the game is recognised there, then verify integrity.</p>
+<h3>Does the same method work on Steam Deck or Linux with Proton?</h3>
+<p>The principle is the same, but you may also need to change the compatibility tool in the game’s properties and re-point the executable path inside the prefix. If it still fails, check that title’s current compatibility reports.</p>
+
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:28px 0;font-size:15px;line-height:1.9;"><p style="margin:0 0 8px;"><strong>Keep reading</strong></p><ul style="margin:0;padding-left:20px;"><li><a href="https://funwithst.blogspot.com/2026/12/steam-cloud-unable-to-sync-fix.html" style="color:#1a56db;">Steam Cloud Unable to Sync? 7 Fixes That Stop the Error Loop</a></li><li><a href="https://funwithst.blogspot.com/2026/11/steam-disk-write-error-fix.html" style="color:#1a56db;">Steam Disk Write Error — What to Check When Downloads Stall</a></li></ul></div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Steam Missing Executable Error Fix — 5 Causes and 7 Steps",
+ "description": "Steam says Missing Executable? The .exe is usually quarantined by antivirus or lost to a broken update. Five causes and seven fixes, in order.",
+ "image": [
+  "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1203/1203-a-en.png"
+ ],
+ "datePublished": "2026-12-03T08:10:00+09:00",
+ "dateModified": "2026-12-03T08:10:00+09:00",
+ "inLanguage": "en-US",
+ "author": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "url": "https://funwithst.blogspot.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Fun with Story",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1203/1203-a-en.png"
+  }
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://funwithst.blogspot.com/2026/12/steam-missing-executable-fix.html"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "I restored the file and excluded it, but it disappears again the next day.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually the exclusion was added to a parent folder or the wrong path. Find the detection name in protection history, add the game’s actual install folder, then run verify integrity once more."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Verify says “1 file failed to validate.” Is that a problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If it is a local config file, the game can run perfectly without it. Judge by whether the game launches, not by the message. If it launches and then loses its .exe again, return to the quarantine check."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The error appeared after I moved the game folder to another drive.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The manifest still points at the old path. Re-add the library folder in Steam’s storage settings, confirm the game is recognised there, then verify integrity."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the same method work on Steam Deck or Linux with Proton?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The principle is the same, but you may also need to change the compatibility tool in the game’s properties and re-point the executable path inside the prefix. If it still fails, check that title’s current compatibility reports."
+   }
+  }
+ ]
+}
+</script>

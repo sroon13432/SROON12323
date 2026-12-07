@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+# The blog pipeline keeps its pre-injection article sources in the repo, so GitHub
+# Pages serves them as bare HTML fragments: no title, no canonical, and the same
+# text as the live Blogger post. They are working files, not pages, so they are
+# kept out of the index (the images beside them in /assets/blog/ stay crawlable).
+Disallow: /assets/blog/*/src/
 
 Sitemap: https://canmyspec.com/sitemap.xml
