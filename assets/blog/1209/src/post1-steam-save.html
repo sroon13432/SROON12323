@@ -1,0 +1,245 @@
+<p>Steamのセーブデータが消えたとき、最初にやるべきは<strong>ゲームを起動しないこと</strong>です。起動すると、おかしくなった状態がそのままクラウドに上書きされ、戻せるデータまで失います。復元は「Steamクラウドをブラウザで確認」→「Windowsの以前のバージョン・ファイル履歴」→「ゲーム内のバックアップ」の順で探すのが最短です。この記事では、セーブデータの保存場所4パターン、クラウドからの戻し方、巻き戻り（クラウド競合）の直し方、再発防止の設定までを順番にまとめます。</p>
+
+<p><img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1209/steam-save-fukugen.png" alt="Steamのセーブデータが消えたときの復元手順と保存場所4パターンをまとめた解説カード" width="1200" height="675" loading="eager" /></p>
+
+<h2>消えた直後の5分でやること</h2>
+
+<p>復旧できるかどうかは、気づいた直後の行動でほぼ決まります。ゲームによってファイルの場所も同期の仕組みも違いますが、最初の3手は共通です。</p>
+
+<ul>
+  <li><strong>ゲームを起動しない</strong>：多くのゲームは起動時と終了時にセーブを書き込み、Steamクラウドと同期します。「状況を確認しよう」と思って起動した1回で、クラウドに残っていた正常なデータが上書きされることがあります。</li>
+  <li><strong>Steamを完全に終了する</strong>：ウィンドウを閉じるだけでなく、タスクバー右下の通知領域にあるSteamのアイコンからも終了してください。バックグラウンドで同期が走り続けるのを止めるためです。</li>
+  <li><strong>今のセーブフォルダをコピーして退避する</strong>：デスクトップに作業用フォルダを作り、セーブデータのフォルダを丸ごとコピーします。移動ではなくコピーです。壊れて見えるデータでも、復旧作業の途中で今ある分まで失うのが最悪の結末なので、まず現状を固定します。</li>
+  <li><strong>症状を4つに分類する</strong>：まっさらになった／数時間前まで戻った／1つのスロットだけ消えた／別のPCで古いデータが出る。このどれかで、次にやることが変わります。</li>
+</ul>
+
+<p>分類が済んだら、症状に合わせて探す順番を決めます。まっさらなら「場所の特定」から、巻き戻りなら「クラウドの日時確認」から始めてください。ここで順番を間違えると、正常なデータを壊れたデータで上書きしてしまいます。</p>
+
+<h2>セーブデータの保存場所は4パターン</h2>
+
+<p>ゲームごとに保存先は違いますが、Windowsでは大きく4か所に分かれます。エクスプローラーのアドレスバーに <code>%appdata%</code> や <code>%localappdata%</code> と直接入力すると、隠しフォルダをたどらずに開けます。</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #eef5fc;">
+      <th>保存場所</th>
+      <th>開き方</th>
+      <th>多いタイトル</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>%LOCALAPPDATA%\&lt;ゲーム名&gt;\Saved\SaveGames</code></td>
+      <td>アドレスバーに %localappdata%</td>
+      <td>Unreal Engine製（最近の大作に多い）</td>
+    </tr>
+    <tr>
+      <td><code>%APPDATA%\&lt;ゲーム名&gt;</code></td>
+      <td>アドレスバーに %appdata%</td>
+      <td>インディー系、個人開発のタイトル</td>
+    </tr>
+    <tr>
+      <td><code>ドキュメント\My Games\&lt;ゲーム名&gt;</code></td>
+      <td>エクスプローラーの「ドキュメント」</td>
+      <td>国内・海外の大手タイトル</td>
+    </tr>
+    <tr>
+      <td><code>Steam\userdata\&lt;数字のID&gt;\&lt;AppID&gt;\remote</code></td>
+      <td>Steamのインストール先</td>
+      <td>Steamクラウド同期の対象</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>4つ目の <code>userdata</code> は、Steamクラウドのローカル側の複製です。ここにファイルがあるゲームは、ブラウザからクラウド側も確認できます。同じ階層にある <code>remotecache.vdf</code> はSteamが同期の競合を判定するための管理ファイルなので、中身を書き換えないでください。</p>
+
+<h3>AppIDの調べ方</h3>
+
+<p>AppIDはストアページのURLに入っている数字です。<code>store.steampowered.com/app/1245620/</code> なら1245620がAppIDになります。ライブラリでゲームを右クリック →「管理」→「ローカルファイルを閲覧」でインストール先を開き、そこから <code>saves</code> や <code>SaveGames</code> を探す方法も早いです。</p>
+
+<h3>同期フォルダを一発で探す</h3>
+
+<p>どのフォルダがクラウド同期の対象か分からないときは、PC全体を <code>steam_autocloud.vdf</code> というファイル名で検索してください。Steamが自動クラウドを使っているフォルダにこのファイルが作られるため、同期対象の一覧がそのまま出てきます。</p>
+
+<h3>タイトル別の保存場所の例</h3>
+
+<p>代表的なタイトルでは、次の場所にセーブが入っています。バージョンやModの有無で変わることがあるので、フォルダ名の一部で検索して確かめるのが確実です。</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #eef5fc;">
+      <th>ゲーム</th>
+      <th>保存場所</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Elden Ring</td><td><code>%APPDATA%\EldenRing\&lt;数字のフォルダ&gt;</code></td></tr>
+    <tr><td>Stardew Valley</td><td><code>%APPDATA%\StardewValley\Saves</code></td></tr>
+    <tr><td>Skyrim Special Edition</td><td><code>ドキュメント\My Games\Skyrim Special Edition\Saves</code></td></tr>
+    <tr><td>Hollow Knight</td><td><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight</code></td></tr>
+    <tr><td>Monster Hunter: World</td><td><code>Steam\userdata\&lt;ID&gt;\&lt;AppID&gt;\remote</code></td></tr>
+  </tbody>
+</table>
+
+<p>どのゲームも、セーブのフォルダ名にはタイトル名か略称が入っています。エクスプローラーの検索欄にタイトルの一部を入れて、Cドライブ全体を検索すると早く見つかります。</p>
+
+<h2>Steamクラウドから復元する手順</h2>
+
+<p>Steamはクラウド上のセーブファイルを、クライアントを経由せずブラウザから直接見られます。ゲームを起動せずに中身を確認できるので、最初に見るべき場所です。</p>
+
+<ol>
+  <li><code>https://store.steampowered.com/account/remotestorage</code> を開いてSteamアカウントでログインする</li>
+  <li>ゲームの一覧から該当タイトルを探し、「ファイルを表示」を押す</li>
+  <li>ファイル名の横に出る<strong>更新日時</strong>と<strong>サイズ</strong>を確認する（極端に小さいファイルは中身が空の可能性があります）</li>
+  <li>必要なら右端の「ダウンロード」でファイルを取得する</li>
+  <li>今のセーブを別名で退避してから、ダウンロードしたファイルを元の場所に上書きする</li>
+</ol>
+
+<p>公式の経路からたどる場合は、Steamサポート →「アカウント」→「あなたのSteamアカウントに関連するデータ」→「アップロード済みコンテンツ」→「Steamクラウド」です。ファイル名は <code>/</code> で区切られて表示されるので、最後の部分がPC上のファイル名に対応します。その名前でPC内を検索すれば、戻すべき場所が見つかります。</p>
+
+<h3>同期はいつ走るのか</h3>
+
+<p>Steamクラウドの同期は、ゲームの起動前と終了後に走ります。起動前に新しい端末へダウンロードし、終了後に変更分をアップロードする仕組みで、プレイ中はリアルタイムに同期していません。つまり、強制終了や電源断があった回のセーブは、そもそもクラウドに上がっていない可能性があります。この性質が、次の「巻き戻り」の原因になります。</p>
+
+<h2>数時間前まで巻き戻ったときの直し方</h2>
+
+<p>ファイルはあるのに進行が戻っている場合、原因はほぼクラウドとの競合です。データが消えたのではなく、古いデータで上書きされた状態なので、直せる見込みは比較的高くなります。</p>
+
+<h3>よくある3つのきっかけ</h3>
+
+<ul>
+  <li><strong>オフラインで遊んだ</strong>：ローカルだけが新しくなり、オンラインに戻ったときにクラウド側の古いデータが降りてくる</li>
+  <li><strong>2台目のPCやSteam Deckで起動した</strong>：1台目の終了時のアップロードが終わる前に別の端末で遊ぶと、古い進行が正として扱われる</li>
+  <li><strong>ゲームを強制終了した</strong>：終了時のアップロードが走らず、次回起動でクラウドの古いデータが適用される</li>
+</ul>
+
+<h3>競合のダイアログが出たら</h3>
+
+<p>Steamはローカルとクラウドで食い違いを検出すると、どちらを使うか尋ねるダイアログを出します。表示されるのは主に日時です。最後に遊んだ記憶と合うほうを選ぶのが基本ですが、日時が近すぎて判断できないときは<strong>どちらも選ばずに閉じる</strong>のが安全です。そのうえでセーブフォルダの退避とクラウド側の確認を先に済ませ、戻せるファイルを確定してから作業してください。「とりあえずクラウド」は、クラウドが常に新しいとは限らないため危険です。</p>
+
+<h2>アンインストール後に消えた場合</h2>
+
+<p>ゲームを削除したあとにセーブが消えていた、という相談も多くあります。Steamの「ローカルコンテンツを削除」はゲーム本体を消す操作で、セーブの扱いはゲームごとに違います。クラウド対応タイトルならサーバー側に残っているので、再インストールして起動すれば戻ることがほとんどです。クラウド非対応のタイトルは、削除と同時にファイルごと消えている可能性があります。</p>
+
+<p>この場合は、まずゴミ箱を確認し、次に「以前のバージョン」とファイル履歴を見ます。何も設定していなければ候補は出ませんが、Windowsの更新や大型アップデートの前に復元ポイントが作られていることがあり、そこから拾える場合があります。ゲームを再インストールする前に確認するのがポイントです。再インストールすると、空のセーブフォルダが新しく作られ、上書きの原因になります。</p>
+
+<h2>ローカルから復元する5つの手順</h2>
+
+<p>クラウドに残っていない場合は、PCの中を古い状態から掘り起こします。上から順に、戻せる可能性が高い順です。</p>
+
+<ol>
+  <li><strong>ゴミ箱を見る</strong>：アンインストール時にセーブが削除されたケースでは、ここに残っていることがあります。</li>
+  <li><strong>フォルダの「以前のバージョン」</strong>：セーブフォルダを右クリック →「プロパティ」→「以前のバージョン」タブ。システムの保護（復元ポイント）やファイル履歴が有効なら、過去の状態が候補に出ます。復元先は必ず別の場所を指定してください。</li>
+  <li><strong>ファイル履歴</strong>：Windowsのバックアップ機能でドキュメントなどが保存されている場合があります。設定の「ファイル履歴」から復元します。</li>
+  <li><strong>ゲーム自身のバックアップ</strong>：<code>.bak</code> <code>.backup</code> <code>.old</code> といった拡張子のファイル、<code>Backup</code> という名前のフォルダ、同じ名前の連番ファイルを探します。見つかったらコピーしてから拡張子を戻し、ゲームに読み込ませます。</li>
+  <li><strong>データ復元ソフト</strong>：最後の手段です。削除直後なら見つかる可能性がありますが、<strong>復元したいドライブとは別の場所</strong>にインストールしてください。同じドライブに書き込むと、消えた領域が上書きされて戻せなくなります。</li>
+</ol>
+
+<h2>症状別の分岐表</h2>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #eef5fc;">
+      <th>症状</th>
+      <th>考えられる原因</th>
+      <th>次にやること</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>「NEW GAME」しか選べない</td>
+      <td>ファイルが消えた、または別の場所を読みに行っている</td>
+      <td>保存場所を4パターンすべて確認 → クラウドの一覧を見る</td>
+    </tr>
+    <tr>
+      <td>数時間前〜数日前に戻っている</td>
+      <td>クラウド競合による上書き</td>
+      <td>クラウドの更新日時を確認 → 古いデータを別名で退避してから戻す</td>
+    </tr>
+    <tr>
+      <td>3つあるスロットの1つだけ消えた</td>
+      <td>ファイル破損、ゲーム側の不具合</td>
+      <td><code>.bak</code> や連番ファイルを探す → 「以前のバージョン」</td>
+    </tr>
+    <tr>
+      <td>Steam Deckや2台目で起動したら古い</td>
+      <td>同期の取りこぼし</td>
+      <td>両方の端末でゲームを起動せず、新しい側のファイルを退避してから統合する</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>再発防止 — 5分でできる設定</h2>
+
+<p>復元できたとしても、同じ事故はまた起きます。クラウドは万能ではなく、Steamの全タイトルが対応しているわけでもありません。次の項目を確認しておくと、次にデータが飛んだときの被害が小さくなります。</p>
+
+<ul>
+  <li><strong>ゲームごとにクラウド設定を確認</strong>：ライブラリで右クリック →「プロパティ」→「一般」にSteamクラウドの項目があるか見ます。項目自体がなければ、そのゲームはクラウド非対応です。</li>
+  <li><strong>終了後すぐに電源を切らない</strong>：ゲームを閉じたあと、Steamがアップロードを終えるまで数十秒待ちます。</li>
+  <li><strong>週1回フォルダをコピー</strong>：<code>userdata</code> と <code>Documents\My Games</code> を外付けSSDか別ドライブへ。日付を付けたフォルダで2〜3世代残すと安心です。</li>
+  <li><strong>ドキュメントの保存先を確認</strong>：ドキュメントフォルダがOneDriveなどに転送されていると、ゲームが別の場所を見て「データがない」と表示することがあります。</li>
+  <li><strong>Steam Deckは同期完了を確認</strong>：スリープやシャットダウンの前に、クラウド同期の表示が終わっているか見ます。</li>
+  <li><strong>ゲーム独自のクラウドも確認</strong>：UbisoftやEAなど、ランチャー側が別にクラウド保存を持つタイトルがあります。Steamクラウドが切れていても、そちらに残っていることがあります。</li>
+</ul>
+
+<p>ここまでを設定しておけば、次にデータが飛んだときは「退避したフォルダ」か「クラウドの日時」から戻せます。逆に、何もしていない状態で上書きが進むと、復元ソフトでも拾えないことがあります。難しい設定はないので、週末に一度だけ確認しておくと安心です。</p>
+
+<h2>よくある質問</h2>
+
+<h3>Q. Steamクラウドは無料ですか</h3>
+<p>A. 無料です。ただし対応しているかはゲームごとに異なり、プロパティにクラウドの項目がないタイトルはローカル保存だけになります。</p>
+
+<h3>Q. 消えたセーブデータは復元ソフトで戻せますか</h3>
+<p>A. 削除や上書きの直後なら可能性はあります。ただし復元ソフトを同じドライブにインストールすると、書き込みで消えた領域が上書きされるため、別のドライブかUSBメモリに入れてください。</p>
+
+<h3>Q. セーブデータの場所が分かりません</h3>
+<p>A. まず <code>%localappdata%</code>、<code>%appdata%</code>、<code>ドキュメント\My Games</code>、Steamの <code>userdata</code> の4か所を見ます。それでも見つからないときは、PC全体を <code>steam_autocloud.vdf</code> で検索すると同期対象のフォルダが分かります。</p>
+
+<h3>Q. クラウドとローカルのどちらを使うか聞かれました</h3>
+<p>A. 日時が最後に遊んだ記憶と合うほうを選びます。判断できないときは選ばずに閉じ、両方のデータをコピーして退避してから決めてください。</p>
+
+<p>セーブデータが消えたときの勝負は、最初の5分でほぼ決まります。起動を止めて現状をコピーし、クラウドの更新日時を確認する。この順番だけ覚えておけば、巻き戻りまで含めて戻せる可能性は大きく変わります。関連するトラブルは、<a href="https://funwithst.blogspot.com/2026/12/steam-cloud-douki-error-kaishou.html">Steamクラウドの同期エラーの直し方</a>と<a href="https://funwithst.blogspot.com/2026/12/steam-library-game-kieta.html">ライブラリからゲームが消えたときの対処</a>、<a href="https://funwithst.blogspot.com/2026/12/steam-missing-executable-kaishou.html">実行ファイルが見つからないエラー</a>でまとめています。</p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Steamのセーブデータが消えた時の復元手順｜保存場所とクラウド復旧【Windows 11】",
+  "description": "Windows 11での操作を前提に、Steamのセーブデータが消えたときはゲームを起動せずクラウドとローカルの順で探すのが鉄則です。保存場所4パターン、ブラウザからのクラウド復旧、巻き戻り（クラウド競合）の直し方、以前のバージョンや.bakからの復元、再発防止の設定までを順番に解説します。",
+  "image": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1209/steam-save-fukugen.png",
+  "author": {"@type": "Organization", "name": "Fun with Story"},
+  "publisher": {"@type": "Organization", "name": "Fun with Story", "logo": {"@type": "ImageObject", "url": "https://funwithst.blogspot.com/favicon.ico"}},
+  "datePublished": "2026-12-09T08:20:00+09:00",
+  "dateModified": "2026-12-09T08:20:00+09:00",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://funwithst.blogspot.com/2026/12/steam-save-data-kieta-fukugen.html"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Steamクラウドは無料ですか",
+      "acceptedAnswer": {"@type": "Answer", "text": "無料です。ただし対応しているかはゲームごとに異なり、プロパティにクラウドの項目がないタイトルはローカル保存だけになります。"}
+    },
+    {
+      "@type": "Question",
+      "name": "消えたセーブデータは復元ソフトで戻せますか",
+      "acceptedAnswer": {"@type": "Answer", "text": "削除や上書きの直後なら可能性はあります。ただし復元ソフトを同じドライブにインストールすると、書き込みで消えた領域が上書きされるため、別のドライブかUSBメモリに入れてください。"}
+    },
+    {
+      "@type": "Question",
+      "name": "セーブデータの場所が分かりません",
+      "acceptedAnswer": {"@type": "Answer", "text": "まず %localappdata%、%appdata%、ドキュメント\\My Games、Steamの userdata の4か所を見ます。それでも見つからないときは、PC全体を steam_autocloud.vdf で検索すると同期対象のフォルダが分かります。"}
+    },
+    {
+      "@type": "Question",
+      "name": "クラウドとローカルのどちらを使うか聞かれました",
+      "acceptedAnswer": {"@type": "Answer", "text": "日時が最後に遊んだ記憶と合うほうを選びます。判断できないときは選ばずに閉じ、両方のデータをコピーして退避してから決めてください。"}
+    }
+  ]
+}
+</script>
