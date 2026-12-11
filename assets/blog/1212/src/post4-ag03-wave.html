@@ -1,0 +1,326 @@
+<p>Yamaha AG03MK2とElgato Wave XLRは、どちらも「XLRマイク1本をPCにつなぐ」機材ですが、中身は別物です。<strong>結論から言うと、配信でゲーム音・通話・BGMを分けてミックスしたいならWave XLR、手元のフェーダーとリバーブ、ギターやスマホ入力まで一台でまとめたいならAG03MK2</strong>です。この記事では、AG03MK2 vs Wave XLRのスペックを項目ごとに1対1で並べ、ゲーム配信・歌配信・Discord通話の用途別に、どっちを選ぶべきかを数字で整理します。</p>
+
+<p><img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1212/ag03-wave-hero.png" alt="Yamaha AG03MK2とElgato Wave XLRの主要スペックを左右に並べた比較カード" width="1200" height="675" loading="eager" /></p>
+
+<h2>結論：先に「どっち」を決める</h2>
+
+<p>2台は競合製品に見えて、守備範囲がはっきり分かれています。先に答えを出すと、次の4パターンです。</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #eef4fb;">
+      <th style="width: 34%;">やりたいこと</th>
+      <th style="width: 20%;">選ぶべき一台</th>
+      <th>理由</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ゲーム音・Discord通話・BGMを別々の音量で配信したい</td>
+      <td><strong>Wave XLR</strong></td>
+      <td>Wave Linkでアプリごとにチャンネルを分け、モニター用と配信用のミックスを別々に作れる</td>
+    </tr>
+    <tr>
+      <td>歌配信・雑談でリバーブやコンプをかけたい</td>
+      <td><strong>AG03MK2</strong></td>
+      <td>COMP／EQ／REVERB／アンプシミュレーターを本体DSPで処理。PC負荷がなく遅延も出ない</td>
+    </tr>
+    <tr>
+      <td>ギターを弾きながら歌う、楽器もつなぎたい</td>
+      <td><strong>AG03MK2</strong></td>
+      <td>Hi-Z（ギター）入力とライン入力があり、アンプシミュレーターまで本体で完結する</td>
+    </tr>
+    <tr>
+      <td>SM7Bのような低感度ダイナミックマイクを鳴らしたい</td>
+      <td><strong>Wave XLR</strong></td>
+      <td>公表値で最大+75dBのゲイン。ブースターなしで実用音量まで上げやすい</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>逆に言えば、<strong>「マイクは1本だけ、PCの中で完結させたい、音を分けたい」ならWave XLR、「マイク以外の入力も欲しい、手で操作したい、歌ものもやりたい」ならAG03MK2</strong>です。以下、スペックの実数から理由を確認していきます。</p>
+
+<h2>AG03MK2 vs Wave XLR スペック1対1比較</h2>
+
+<p>まずは数字を並べます。価格と在庫は2026年12月12日時点の販売店表示です。</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #eef4fb;">
+      <th style="width: 24%;">項目</th>
+      <th style="width: 38%;">Yamaha AG03MK2</th>
+      <th>Elgato Wave XLR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>製品ジャンル</td>
+      <td>3チャンネルのライブストリーミングミキサー</td>
+      <td>マイク1本用のUSBオーディオインターフェース</td>
+    </tr>
+    <tr>
+      <td>XLRマイク入力</td>
+      <td>1（XLR／フォーンのコンボ端子）</td>
+      <td>1（XLR）</td>
+    </tr>
+    <tr>
+      <td>ファンタム電源</td>
+      <td>+48V（CH1）</td>
+      <td>+48V（7mA）</td>
+    </tr>
+    <tr>
+      <td>マイク以外の入力</td>
+      <td>ライン／ギター（Hi-Z）、ステレオミニ、スマホ用4極ミニ（TRRS）</td>
+      <td>なし（XLRのみ）</td>
+    </tr>
+    <tr>
+      <td>マイクゲイン</td>
+      <td>仕様表に記載なし（解説記事では+14〜+60dB程度）</td>
+      <td>0〜+75dB（公表値）</td>
+    </tr>
+    <tr>
+      <td>録音・再生の品質</td>
+      <td>最大192kHz／24bit</td>
+      <td>48／96kHz／24bit</td>
+    </tr>
+    <tr>
+      <td>PCへのUSBチャンネル</td>
+      <td>2 IN／2 OUT（ステレオ1系統）</td>
+      <td>Wave Link経由でアプリごとに分離</td>
+    </tr>
+    <tr>
+      <td>配信ミックスの考え方</td>
+      <td>STREAMING OUTの3モード（INPUT MIX／LOOPBACK／DRY CH1-2G）、MIX MINUS</td>
+      <td>モニターミックスと配信ミックスを別々に作成</td>
+    </tr>
+    <tr>
+      <td>エフェクト</td>
+      <td>COMP／EQ／REVERB／AMP SIM（本体DSP、AG Controllerで設定）</td>
+      <td>本体にはなし（Wave Link側で調整。VSTインサートはMK.2から）</td>
+    </tr>
+    <tr>
+      <td>物理操作子</td>
+      <td>60mmフェーダー、GAIN、ミュート、PAD×2、Hi-Z、STREAMING OUT切替</td>
+      <td>ゲイン、ヘッドホン音量、マイク／PCミックスのダイヤル、タップミュート</td>
+    </tr>
+    <tr>
+      <td>モニター出力</td>
+      <td>6.3mmヘッドホン、3.5mmヘッドセット、モニター出力（フォーン／RCA）</td>
+      <td>3.5mmヘッドホン（77mW @16Ω）</td>
+    </tr>
+    <tr>
+      <td>PCなしの単体動作</td>
+      <td>USB給電でミキサーとして動作</td>
+      <td>PC／Macへの接続が前提</td>
+    </tr>
+    <tr>
+      <td>スマートフォン接続</td>
+      <td>4極ミニ（TRRS）。iOSはカメラアダプター推奨</td>
+      <td>非対応</td>
+    </tr>
+    <tr>
+      <td>付属・連携ソフト</td>
+      <td>Cubase AI、WaveLab Cast、AG Controller</td>
+      <td>Wave Link、Stream Deck連携</td>
+    </tr>
+    <tr>
+      <td>寸法・質量</td>
+      <td>126×63×201mm・0.8kg</td>
+      <td>約118×93×73mm・約0.32kg（MK.2の公表値）</td>
+    </tr>
+    <tr>
+      <td>実売価格</td>
+      <td>約22,000〜25,000円</td>
+      <td>公式ストア23,980円（実売26,000円前後）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>数字だけを見ると「ゲインはWave XLR、入力数とサンプリングレートはAG03MK2」という住み分けになります。ただし実際の使い勝手を決めるのは、この表に入りきらない部分です。</p>
+
+<h2>AG03MK2を選ぶべき人</h2>
+
+<h3>手元のつまみとフェーダーで、配信中にすぐ動かしたい</h3>
+
+<p>AG03MK2はCH1に60mmのフェーダーが付いていて、マイクの音量を物理的に動かせます。ミュートボタンも独立しているので、配信中に席を外すとき、電話が来たとき、家族が入ってきたときに、マウスを探さずに押せます。ソフトのウィンドウを開いてスライダーを動かすのと比べると、この差は配信中のストレスに直結します。</p>
+
+<p>さらに別売のフットスイッチ（FC5）をつなげば、リバーブやミュートを足元で操作できます。歌配信で「サビだけリバーブを深くする」といった動きも、手元を見ずにできます。</p>
+
+<h3>ギター・楽器・スマホまで、一台でまとめたい</h3>
+
+<p>AG03MK2のCH2にはHi-Z入力があり、エレキギターを直接つなげます。アンプシミュレーターも本体に入っているため、別途アンプやプラグインを用意しなくても配信に乗せられます。ステレオミニ入力とスマホ用の4極ミニ（TRRS）端子もあるので、スマホの音をBGMとして混ぜる、スマホ単体で配信する、といった使い方もできます。</p>
+
+<p>USB給電で動くため、PCにつながなくてもミキサーとして機能します。ゲーム機の音とマイクを混ぜて、スマホや別のPCに送る、という組み方も可能です。</p>
+
+<h3>本体DSPのリバーブとコンプを、遅延なしでかけたい</h3>
+
+<p>COMP／EQ／REVERB／AMP SIMは本体のDSPチップで処理されます。PCのCPUを使わないため、配信ソフト側の負荷が上がらず、モニターの遅延も出ません。細かい設定はAG Controller（Windows／Mac／iOS）で行います。Android用のAG Controllerは提供されていないため、スマホだけで完結させたい場合はここが制約になります。</p>
+
+<h3>AG03MK2の弱点</h3>
+
+<p>ひとつは<strong>USBが2 IN／2 OUTのステレオ1系統</strong>という点です。PC側からは「マイクとゲーム音が混ざったステレオ」として見えるため、OBSでマイクだけ別トラックに分ける、Discordには通話音だけ送る、といった細かい分離は苦手です。ミックスは本体側で作る考え方の機材です。</p>
+
+<p>もうひとつは<strong>ゲインの余裕</strong>です。メーカーの仕様表に最大ゲインの記載はなく、解説記事では+14〜+60dB程度と紹介されています。SM7Bのような低感度ダイナミックマイクでは音量が足りず、Cloudlifter CL-1などのインラインプリアンプを挟むか、マイクに口元まで近づける運用が必要になります。コンデンサーマイク（AT2020など）やSM58クラスなら、この点は問題になりにくいです。</p>
+
+<h2>Wave XLRを選ぶべき人</h2>
+
+<h3>低感度ダイナミックマイクを、ブースターなしで鳴らしたい</h3>
+
+<p>Wave XLRのゲインは公表値で0〜+75dB。SM7Bのように「+60dB以上が必要」と言われるマイクでも、本体のつまみだけで実用音量まで上げられます。等価入力ノイズは-130dBV（60dBゲイン時）と公表されており、ゲインを上げたときのサーというノイズが乗りにくい設計です。マイクを選ばず1本で済ませたい人ほど、この余裕が効きます。</p>
+
+<h3>叫んでも音を割らせたくない（Clipguard）</h3>
+
+<p>Clipguardは、入力がピークに達すると通常より低いゲインで動く第2の信号経路に瞬時に切り替える仕組みです。ダイナミックレンジは通常100dB、Clipguard作動時は120dBと公表されています。ホラーゲームで叫ぶ、勝って大声を出す、といった配信で、後から音割れを直す作業が減ります。AG03MK2側はCOMPで音量を整える考え方で、方式が違います。</p>
+
+<h3>ゲーム音・通話・BGMを、チャンネルごとに分けたい</h3>
+
+<p>Wave XLRの本領は付属のWave Linkにあります。ゲーム、Discord、ブラウザ、音楽プレイヤーなどをアプリ単位でチャンネルに割り当て、モニター用ミックスと配信用ミックスを別々に作れます。たとえば「自分にはBGMを大きめ、配信には小さめ」「Discordの通話は配信に乗せない」といった調整が、配信ソフト側の設定を触らずにできます。</p>
+
+<p>Stream Deckを持っていれば、ミュートや音量をボタンに割り当てられます。物理的な操作子が少ない代わりに、外付けのコントローラーで補う設計です。タップミュートは本体上面のタッチ式で、LEDリングで状態が分かります。</p>
+
+<h3>Wave XLRの弱点</h3>
+
+<p>XLR入力が1本しかなく、ライン入力・ギター入力・スマホ接続はありません。PC／Macにつないで使う前提で、単体では動きません。サンプリングレートは48／96kHzまでで、192kHzでの録音には対応していません。マイク1本をPCで完結させる機材だと割り切る必要があります。</p>
+
+<h2>見落としやすい違い4つ</h2>
+
+<h3>① USBのチャンネル数は、配信の自由度に直結する</h3>
+
+<p>AG03MK2は2 IN／2 OUT、Wave XLRはWave Link経由で複数チャンネル。この違いは、配信で「声だけ別に処理したい」「通話音だけ配信から外したい」と思ったときに効いてきます。逆に、本体側でミックスを完結させたい人にはAG03MK2のシンプルさが利点になります。</p>
+
+<h3>② 192kHzと96kHzは、配信では差が出にくい</h3>
+
+<p>AG03MK2は最大192kHz／24bit、Wave XLRは48／96kHz／24bitです。ただしYouTubeやTwitchの配信は48kHzが基本で、96kHzや192kHzは音楽制作・録音向けの余裕と考えるのが実態に近いです。配信と通話が目的なら、この数字で優劣をつける必要はありません。</p>
+
+<h3>③ PCなしで動くかどうか</h3>
+
+<p>AG03MK2はUSB給電だけでミキサーとして動きます。ゲーム機とスマホの間に挟む、PCを使わずに音だけまとめる、といった使い方ができます。Wave XLRはPC／Mac前提なので、この用途には向きません。</p>
+
+<h3>④ Wave XLRにはMK.2がある</h3>
+
+<p>2026年3月にWave XLR MK.2が発売され、実売は27,000円前後です。ゲインが+80dBに上がり、本体にDSPエフェクトとVSTインサート、Clipguard 2.0（ダイナミックレンジ135dB）が追加されました。一方でサンプリングレートは48kHzまでになり、96kHz録音は初代のみです。<strong>いま新しく買うならMK.2、96kHz録音や価格を優先するなら初代</strong>という選び分けになります。初代は販売店によって在庫限りの表示が出ています。</p>
+
+<h2>用途別のおすすめ</h2>
+
+<p><img src="https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1212/ag03-wave-usecase.png" alt="ゲーム配信・歌配信・通話・楽器・スマホ配信の用途別にAG03MK2とWave XLRのどちらが向くかを示したカード" width="1200" height="675" loading="lazy" /></p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr style="background-color: #eef4fb;">
+      <th style="width: 40%;">配信・通話のスタイル</th>
+      <th style="width: 20%;">おすすめ</th>
+      <th>決め手</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ゲーム実況。ゲーム音・通話・BGMを分けて配信</td>
+      <td>Wave XLR</td>
+      <td>Wave Linkのチャンネル分離。OBS側の設定を増やさずに調整できる</td>
+    </tr>
+    <tr>
+      <td>歌配信・雑談。リバーブとコンプを手元で調整</td>
+      <td>AG03MK2</td>
+      <td>本体DSPと60mmフェーダー。PC負荷なし・遅延なし</td>
+    </tr>
+    <tr>
+      <td>Discord通話が中心で、たまに配信もする</td>
+      <td>Wave XLR</td>
+      <td>通話と配信のミックスを分けられる。タップミュートが早い</td>
+    </tr>
+    <tr>
+      <td>ギター弾き語り・楽器演奏を配信</td>
+      <td>AG03MK2</td>
+      <td>Hi-Z入力＋アンプシミュレーター。入力系統が足りる</td>
+    </tr>
+    <tr>
+      <td>スマホ配信・出張先からの配信</td>
+      <td>AG03MK2</td>
+      <td>4極TRRS接続。PCなしでもミキサーとして動く</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>映像側の機材は別に選ぶ必要があります。キャプチャーボードの比較は<a href="https://funwithst.blogspot.com/2026/12/elgato-hd60x-avermedia-gc553g2-hikaku.html">HD60 XとGC553G2の比較</a>、カメラは<a href="https://funwithst.blogspot.com/2026/11/mx-brio-facecam-mk2-hikaku.html">BRIOとFacecam MK.2の比較</a>にまとめています。マイク側から選びたい場合は<a href="https://funwithst.blogspot.com/2026/11/quadcast2s-wave3-hikaku.html">QuadCast 2 SとWave:3の比較</a>が参考になります。</p>
+
+<h2>買う前のチェックリスト</h2>
+
+<ul>
+  <li><strong>マイクの必要ゲインを確認したか</strong>：SM7Bなど低感度のダイナミックマイクならWave XLR。コンデンサーマイクやSM58クラスならAG03MK2でも足りる。</li>
+  <li><strong>音を分ける必要があるか</strong>：アプリごとに分けたいならWave XLR。本体で混ぜて1本で送るならAG03MK2。</li>
+  <li><strong>マイク以外をつなぐか</strong>：ギター、キーボード、スマホをつなぐならAG03MK2。</li>
+  <li><strong>PCなしで使う場面があるか</strong>：あるならAG03MK2。</li>
+  <li><strong>Windowsのドライバーを入れる前提か</strong>：AG03MK2はWindowsでYamaha Steinberg USB Driverが必要。Macはそのまま。</li>
+  <li><strong>初代とMK.2のどちらを買うか</strong>：Wave XLRはMK.2が現行。初代は在庫限りの店舗がある。</li>
+  <li><strong>マイクスタンド・アーム・XLRケーブルは別売り</strong>：どちらも付属しません。</li>
+</ul>
+
+<h2>よくある質問</h2>
+
+<h3>Q. AG03MK2とWave XLRは、どちらが音がいいですか</h3>
+<p>数値だけで優劣は決まりません。コンデンサーマイクやSM58クラスならAG03MK2のプリアンプで十分な音量が取れ、本体DSPで音を整えられます。SM7Bのような低感度ダイナミックマイクでは、+75dBのゲインを持つWave XLRのほうが余裕があり、ノイズを増やさずに音量を稼げます。マイクとの組み合わせで決めるのが実用的です。</p>
+
+<h3>Q. SM7BをAG03MK2につないでも使えますか</h3>
+<p>接続自体はできますが、ゲインが足りずに音量が小さいと感じる場合があります。AG03MK2のゲインは仕様表に記載がなく、解説記事では+14〜+60dB程度とされています。SM7Bは+60dB以上を推奨するマイクなので、Cloudlifter CL-1などのインラインプリアンプを挟むか、マイクに口元まで近づける運用が必要です。</p>
+
+<h3>Q. ゲーム配信で音を分けるなら、どちらが向いていますか</h3>
+<p>Wave XLRです。Wave Linkでゲーム・通話・BGMをアプリごとにチャンネル分けし、モニター用と配信用のミックスを別々に作れます。AG03MK2のUSBは2 IN／2 OUTのステレオ1系統なので、PC側では音が混ざった状態で見えます。</p>
+
+<h3>Q. Wave XLRはPCなしでも使えますか</h3>
+<p>使えません。Wave XLRはPC／Macに接続して使う機材で、単体では動作しません。PCなしでミキサーとして使いたい場合は、USB給電だけで動くAG03MK2が向いています。</p>
+
+<h3>Q. 192kHz対応は配信に必要ですか</h3>
+<p>配信では必要ありません。YouTubeやTwitchの配信は48kHzが基本で、音質の差として感じにくい部分です。192kHzは音楽制作や録音向けの余裕と考えるのが実態に近く、配信・通話が目的なら48kHz対応で十分です。</p>
+
+<h2>まとめ</h2>
+
+<p>AG03MK2とWave XLRは、どちらが上という関係ではありません。<strong>マイク1本をPCで完結させ、音を分けて配信するならWave XLR。入力の種類と手元の操作、歌もののエフェクトまで欲しいならAG03MK2</strong>です。迷ったときは「マイク以外をつなぐか」「音をアプリごとに分けるか」の2点で決めると、後悔が少なくなります。どちらを選んでも、マイクスタンド・XLRケーブル・アームは別に必要になる点だけは共通です。</p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Yamaha AG03MK2 vs Elgato Wave XLR 比較｜ゲーム配信・通話に選ぶべきオーディオインターフェースはどっち？",
+  "description": "Yamaha AG03MK2とElgato Wave XLRを配信・通話用途で1対1比較。XLR入力、ゲイン、ループバック、Wave Linkのチャンネル分離、Clipguard、実売価格を表で整理し、ゲーム実況・歌配信・Discord通話ごとにどっちが向くかを結論から解説します。",
+  "image": "https://raw.githubusercontent.com/sroon13432/SROON12323/main/assets/blog/1212/ag03-wave-hero.png",
+  "author": {"@type": "Organization", "name": "Fun with Story"},
+  "publisher": {"@type": "Organization", "name": "Fun with Story", "logo": {"@type": "ImageObject", "url": "https://funwithst.blogspot.com/favicon.ico"}},
+  "datePublished": "2026-12-12T20:00:00+09:00",
+  "dateModified": "2026-12-12T20:00:00+09:00",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://funwithst.blogspot.com/2026/12/ag03mk2-wave-xlr-hikaku.html"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AG03MK2とWave XLRは、どちらが音がいいですか",
+      "acceptedAnswer": {"@type": "Answer", "text": "数値だけで優劣は決まりません。コンデンサーマイクやSM58クラスならAG03MK2のプリアンプで十分な音量が取れ、本体DSPで音を整えられます。SM7Bのような低感度ダイナミックマイクでは、+75dBのゲインを持つWave XLRのほうが余裕があり、ノイズを増やさずに音量を稼げます。マイクとの組み合わせで決めるのが実用的です。"}
+    },
+    {
+      "@type": "Question",
+      "name": "SM7BをAG03MK2につないでも使えますか",
+      "acceptedAnswer": {"@type": "Answer", "text": "接続自体はできますが、ゲインが足りずに音量が小さいと感じる場合があります。AG03MK2のゲインは仕様表に記載がなく、解説記事では+14〜+60dB程度とされています。SM7Bは+60dB以上を推奨するマイクなので、Cloudlifter CL-1などのインラインプリアンプを挟むか、マイクに口元まで近づける運用が必要です。"}
+    },
+    {
+      "@type": "Question",
+      "name": "ゲーム配信で音を分けるなら、どちらが向いていますか",
+      "acceptedAnswer": {"@type": "Answer", "text": "Wave XLRです。Wave Linkでゲーム・通話・BGMをアプリごとにチャンネル分けし、モニター用と配信用のミックスを別々に作れます。AG03MK2のUSBは2 IN／2 OUTのステレオ1系統なので、PC側では音が混ざった状態で見えます。"}
+    },
+    {
+      "@type": "Question",
+      "name": "Wave XLRはPCなしでも使えますか",
+      "acceptedAnswer": {"@type": "Answer", "text": "使えません。Wave XLRはPC／Macに接続して使う機材で、単体では動作しません。PCなしでミキサーとして使いたい場合は、USB給電だけで動くAG03MK2が向いています。"}
+    },
+    {
+      "@type": "Question",
+      "name": "192kHz対応は配信に必要ですか",
+      "acceptedAnswer": {"@type": "Answer", "text": "配信では必要ありません。YouTubeやTwitchの配信は48kHzが基本で、音質の差として感じにくい部分です。192kHzは音楽制作や録音向けの余裕と考えるのが実態に近く、配信・通話が目的なら48kHz対応で十分です。"}
+    }
+  ]
+}
+</script>
