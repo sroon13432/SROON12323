@@ -344,6 +344,81 @@ curl -X POST http://localhost:8080/api/process \
   -d '{"image": "data:image/png;base64,...", "remove_bg": true, "tolerance": 35, "upscale": 2}'</code></pre>
   </section>
 
+  <!-- What this tool does, and what it cannot do -->
+  <section class="api-card" id="how-it-works" style="display: block;">
+    <h2 style="font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 10px;">How this background remover works — and what it cannot do</h2>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+      This page is a single HTML file with the whole image editor inside it. Your picture is decoded by the browser's
+      own canvas, cut out there, and saved from there: no request is made with the image in it, and nothing is kept
+      after you close the tab. The only network requests on this page are the ad and analytics scripts.
+    </p>
+
+    <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin: 22px 0 8px;">The free cutout is a colour-range key, not a neural matcher</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+      The tool reads the colour at the background of your image and removes every pixel within the
+      <em>Tolerance</em> range you set, then softens the boundary with <em>Edge feathering</em>. That is why it is
+      instant and why it runs on any laptop, but it also decides which pictures it suits:
+    </p>
+    <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin: 8px 0 0 20px;">
+      <li><strong style="color:#e2e8f0;">Clean cut in one pass:</strong> studio and product shots, renders on white or black,
+        green-screen captures, store banner art, most emulator screenshots with a flat HUD background.</li>
+      <li><strong style="color:#e2e8f0;">Needs work, or a different tool:</strong> busy photo backgrounds, hair, fur,
+        foliage, smoke and motion blur, and subjects whose clothes are the same colour as the backdrop — those are
+        where per-pixel matting beats a colour key.</li>
+      <li><strong style="color:#e2e8f0;">What to try first:</strong> raise <em>Tolerance</em> until the background is gone,
+        then lower it a little and use feathering to keep the edge from looking cut with scissors. A background
+        that is a smooth gradient rather than one colour is best handled by sampling the tone in the middle.</li>
+    </ul>
+
+    <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin: 22px 0 8px;">What you can make with it</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+      A cutout on its own is half a picture. The backdrop control puts a solid colour or a studio gradient behind the
+      subject, and the drop shadow (blur and opacity) makes it sit in that space instead of floating — the look a
+      stream overlay, a thumbnail or a shop card needs. Export is PNG with a transparent 32-bit alpha channel, WebP
+      for a smaller file, or JPG flattened onto white, all written at quality 0.92 straight from the canvas.
+    </p>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+      For this site's own subject matter, the usual jobs are a game's key art cleaned up for a guide thumbnail, a
+      character screenshot pulled off a HUD, or a small texture enlarged before it goes into a comparison shot. If
+      what you actually need is the hardware side — whether a card runs the game the art comes from — that is what
+      <a href="../can-i-run/index.html" style="color:#a855f7;">the 60 FPS checker</a> and
+      <a href="../gpu/index.html" style="color:#a855f7;">the GPU pages</a> are for.
+    </p>
+
+    <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin: 22px 0 8px;">Free here, or the source package</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+      Everything on this page is free to use with no account and no export limit. The
+      <a href="https://bbhc.gumroad.com/l/cleanasset" target="_blank" rel="noopener" style="color:#a855f7;">$19 source package</a>
+      is for the cases the page cannot cover: it ships the Python CLI and the local REST server that do batch folders,
+      LANCZOS 4K upscaling and WebP compression on your own machine, with no ads on the page and a commercial licence.
+      If you only need one image cut out now, the free tool above does it — you do not need the package for that.
+    </p>
+
+    <h3 style="font-size: 1.05rem; font-weight: 700; color: #fff; margin: 22px 0 8px;">Questions people ask</h3>
+    <dl style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+      <dt style="color:#e2e8f0; font-weight:700; margin-top:10px;">Does my image get uploaded?</dt>
+      <dd style="margin:4px 0 0;">No. The file is opened with the browser's FileReader and drawn on a canvas in this tab;
+        the page contains no upload request at all. You can open it, cut an image out and turn off your network — the
+        editor keeps working (the ads simply stop).</dd>
+      <dt style="color:#e2e8f0; font-weight:700; margin-top:14px;">How large an image can it take?</dt>
+      <dd style="margin:4px 0 0;">Up to what your browser can hold in memory as a canvas. A 1080p screenshot is
+        instant; a 4K photograph takes a moment and slows the sliders down while it redraws. If a very large file
+        makes the tab sluggish, resize it first, or use the CLI in the source package, which has no such limit.</dd>
+      <dt style="color:#e2e8f0; font-weight:700; margin-top:14px;">Why does the edge look jagged on my photo?</dt>
+      <dd style="margin:4px 0 0;">A colour key cannot recover what a camera blended into the background. Feathering
+        hides most of it; for hair and fur the honest answer is that this is the wrong tool, and the package's
+        batch pipeline is aimed at volume, not at matting either.</dd>
+      <dt style="color:#e2e8f0; font-weight:700; margin-top:14px;">Do I need to install anything?</dt>
+      <dd style="margin:4px 0 0;">No. It is a web page and works on an Android phone or an iPhone as well as a
+        desktop browser, though the canvas is easier to work with on a larger screen.</dd>
+    </dl>
+    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 18px; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 12px;">
+      CleanAsset is part of <a href="https://canmyspec.com/about.html" style="color:#a855f7;">CanMySpec</a>, the game
+      requirements reference this tool is published on. How the site handles data is set out in the
+      <a href="https://canmyspec.com/privacy.html" style="color:#a855f7;">privacy policy</a>.
+    </p>
+  </section>
+
   <!-- Bottom Ad Slot -->
   <div class="ad-slot">
     <ins class="adsbygoogle"
